@@ -1,6 +1,6 @@
 # **Orleans Documentation**
 
-[Getting Started with Orleans](Getting Started with Orleans)
+[Getting Started with Orleans](Getting-Started-with-Orleans)
 
 This section will introduce the basic concepts of the Orleans programming model as well as the basics of how to provide the runtime with the configuration parameters that it needs in order to function properly.
 
