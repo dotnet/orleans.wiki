@@ -48,25 +48,33 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 14. **What happens if the table is not accessible for some time** (Azure storage is down, unavailable, or there are communication problems with it) – we will NOT declare anyone dead in such a case.  Currently operational silos will keep working without any problems. We won't be able to declare a silo dead (if we detected some silo is dead via missed pings we won’t be able to write this fact to the table) and also won't be able to allow new silos to join. So completeness will suffer, but accuracy will not - partitioning from the table will never cause us to declare silo as dead by mistake. Also, in the case of a partial network partition (if some silos can access the table and some not), it could happen that we will declare a dead silo as dead, but it will take some time until all other silos learned about it. So detection could be later, but we will never wrongly kill someone due to table un-availability.
 
-15. **Scale **- the basic alg can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
+15. **Scale ** - the basic alg can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
 
 
 ### Extension to totally order membership views:
 
 The basic membership protocol described above was later extended to support totally ordered membership views. We will briefly describe the reasons for this extension and how it is implemented. The extension does not change anything in the above design, just adds an additional property that all membership configurations are globally totally ordered. 
-	a. Why it is useful to totally order membership states?
-		a. This allows to serialize the joining of new silos to the cluster. That way, when a new silo joins the cluster it can validate two-way connectivity to every other silo that has already started. If some of the already joined silo do not answer him (potentially indicating a network connectivity problem with the new silo), the new silo is not allowed to join. This ensures that at least when a silo starts, there is full connectivity between all silos in the cluster (this is implemented).
-		b. Higher level protocols in the silo, such as distributed grain directory, can utilize the fact that membership views are ordered and use this information to perform smarter duplicate activations resolution. In particular, when directory finds out that 2 activations were created when membership was in flux, it may decide to deactivate the older activation that was created based on now-outdated membership information (this is currently not implemented).
-	b. Protocol:
+
+1. Why it is useful to totally order membership states?
+
+* This allows to serialize the joining of new silos to the cluster. That way, when a new silo joins the cluster it can validate two-way connectivity to every other silo that has already started. If some of the already joined silo do not answer him (potentially indicating a network connectivity problem with the new silo), the new silo is not allowed to join. This ensures that at least when a silo starts, there is full connectivity between all silos in the cluster (this is implemented).
+
+* Higher level protocols in the silo, such as distributed grain directory, can utilize the fact that membership views are ordered and use this information to perform smarter duplicate activations resolution. In particular, when directory finds out that 2 activations were created when membership was in flux, it may decide to deactivate the older activation that was created based on now-outdated membership information (this is currently not implemented).
+
+2. Protocol:
 		a. For implementation of this feature we utilize the support for batch transactions provided by Azure table (transactions over rows with the same partition key) or transactions in SQL server.
+
 		b. We add a membership-version row to the table that tracks table changes.
+
 		c. When silo S wants to write suspicion or death declaration for silo P:
 			i. S reads the latest table content. If P is already dead, do nothing. Otherwise,
 			ii. In the same transaction, write the changes to P's row as well as increment the version number and write it back to the table.
 			iii. Both writes are conditioned with eTags.
 			iv. If transaction aborts due to eTag mismatch on either P's row or on the version row, attempt again.
+
 		d. All writes to the table modify and increment the version row. That way all writes to the table are serialized (via serializing the updates to the version row) and since silos only increment the version number, the writes are also totally ordered in increasing order.
-	c. Scale - in the extended version of the protocol all writes are serialized on one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to membership table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
+
+3. Scale - in the extended version of the protocol all writes are serialized on one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to membership table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
 
 
 ### Acknowledgements:
@@ -90,6 +98,7 @@ SystemStore element in the Globals section in OrleansConfiguration.xml
 	3. SqlServer - membership table is stored in SQL server
 	
 For all liveness types the common configuration variables are defined in Globals.Liveness element:
+
 	1. LivenessEnabled
 	The LivenessEnabled attribute, if provided and set to "false", suppresses liveness enforcement. 
 	If a silo is suspected to be dead, but this attribute is set to "false", the suspicions will not propagated to the system and enforced,
