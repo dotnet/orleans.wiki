@@ -95,14 +95,18 @@ Membership protocol is configured via the Liveness element in the Globals sectio
 The default values were tuned in years of production usage in Azure and we believe they represent good default settings. There is no need in general to change them.
 
 Sample config element:
-   <Liveness LivenessEnabled="true" ProbeTimeout = "5" TableRefreshTimeout ="10"  DeathVoteExpirationTimeout ="80" NumMissedProbesLimit = "3" NumProbedSilos="3" NumVotesForDeathDeclaration="2" UseLivenessGossip="false" LivenessFileDirectory="."/>    
+
+    <Liveness LivenessEnabled="true" ProbeTimeout = "5" TableRefreshTimeout ="10"  DeathVoteExpirationTimeout ="80" NumMissedProbesLimit = "3" NumProbedSilos="3" NumVotesForDeathDeclaration="2" />    
 
 
 There are 3 types of liveness implemented. The type of the liveness protocol is configured via the SystemStoreType attribute of the
 SystemStore element in the Globals section in OrleansConfiguration.xml
-	1. MembershipTableGrain - membership table is stored in a grain on primary silo. This is a dev. setup.
-	2. AzureTable - membership table is stored in Azure table
-	3. SqlServer - membership table is stored in SQL server
+
+1. MembershipTableGrain - membership table is stored in a grain on primary silo. This is a dev. setup.
+
+2. AzureTable - membership table is stored in Azure table
+
+3. SqlServer - membership table is stored in SQL server
 	
 For all liveness types the common configuration variables are defined in Globals.Liveness element:
 
