@@ -96,7 +96,7 @@ The default values were tuned in years of production usage in Azure and we belie
 
 Sample config element:
 
-    <Liveness LivenessEnabled="true" ProbeTimeout = "5" TableRefreshTimeout ="10"  DeathVoteExpirationTimeout ="80" NumMissedProbesLimit = "3" NumProbedSilos="3" NumVotesForDeathDeclaration="2" />    
+    <Liveness ProbeTimeout = "5" TableRefreshTimeout ="10"  DeathVoteExpirationTimeout ="80" NumMissedProbesLimit = "3" NumProbedSilos="3" NumVotesForDeathDeclaration="2" />    
 
 
 There are 3 types of liveness implemented. The type of the liveness protocol is configured via the SystemStoreType attribute of the
@@ -109,54 +109,47 @@ SystemStore element in the Globals section in OrleansConfiguration.xml
 3. SqlServer - membership table is stored in SQL server
 	
 For all liveness types the common configuration variables are defined in Globals.Liveness element:
-
-	1. LivenessEnabled
-	The LivenessEnabled attribute, if provided and set to "false", suppresses liveness enforcement. 
-	If a silo is suspected to be dead, but this attribute is set to "false", the suspicions will not propagated to the system and enforced,
-	This parameter is intended for use only for testing and troubleshooting.
-	In production, liveness should always be enabled.
-	Default is true (eanabled)
 	
-	2. ProbeTimeout 
+	1. ProbeTimeout 
 	The number of seconds to probe other silos for their liveness or for the silo to send "I am alive" heartbeat messages about itself.Default is 10 seconds.
 	
-	3. TableRefreshTimeout ="10" 
+	2. TableRefreshTimeout ="10" 
 	The number of seconds to fetch updates from the membership table.
 	Default is 60 seconds.
 	
-	4. DeathVoteExpirationTimeout
+	3. DeathVoteExpirationTimeout
 	Expiration time in seconds for death vote in the membership table.
 	Default is 120 seconds
 	
-	5. NumMissedProbesLimit 
+	4. NumMissedProbesLimit 
 	The number of missed "I am alive" heartbeat messages from a silo or number of un-replied probes that lead to suspecting this silo as dead.
 	Default is 3.
 	
-	6. NumProbedSilos
+	5. NumProbedSilos
 	The number of silos each silo probes for liveness.
 	Default is 3.
 	
-	7. NumVotesForDeathDeclaration
+	6. NumVotesForDeathDeclaration
 	The number of non-expired votes that are needed to declare some silo as dead (should be at most NumMissedProbesLimit)
 	Default is 2.
 	
-	8. UseLivenessGossip
+	7. UseLivenessGossip
 	Whether to use the gossip optimization to speed up spreading liveness information.
 	Default is true.
 	
-	9. IAmAliveTablePublishTimeout  
+	8. IAmAliveTablePublishTimeout  
 	The number of seconds to periodically write in the membership table that this silo is alive. Used only for diagnostics. 
 	Default is 5 minutes.
 	
-	10. NumMissedTableIAmAliveLimit
+	9. NumMissedTableIAmAliveLimit
 	The number of missed "I am alive" updates  in the table from a silo that causes warning to be logged. Does not impact the liveness protocol.
 	Default is 2.
 	
-	11. MaxJoinAttemptTime
+	10. MaxJoinAttemptTime
 	The number of seconds to attempt to join a cluster of silos before giving up.
 	Default is 5 minutes.
 	
-	12. ExpectedClusterSize
+	11. ExpectedClusterSize
 	The expected size of a cluster. Need not be very accurate, can be an overestimate. Used to tune the exponential backoff algorithm of retries to write to Azure table.
 	Default is 20.       
 	
