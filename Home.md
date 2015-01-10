@@ -7,7 +7,7 @@ Orleans is a framework that provides a straightforward approach to building dist
 
 [Latest Orleans technical report](http://research.microsoft.com/pubs/210931/Orleans-MSR-TR-2014-41.pdf)
 
-[Repo of community add-ons to Orleans](https://github.com/OrleansContrib)
+[Repository of community add-ons to Orleans](https://github.com/OrleansContrib)
 
 [Original Orleans Codeplex site](https://orleans.codeplex.com) with documentation, samples and discussion forum (will be migrated here)
 
