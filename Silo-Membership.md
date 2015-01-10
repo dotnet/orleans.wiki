@@ -55,7 +55,7 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 The basic membership protocol described above was later extended to support totally ordered membership views. We will briefly describe the reasons for this extension and how it is implemented. The extension does not change anything in the above design, just adds an additional property that all membership configurations are globally totally ordered. 
 
-Why it is useful to totally order membership states?
+Why it is useful to totally order membership views?
 
 * This allows to serialize the joining of new silos to the cluster. That way, when a new silo joins the cluster it can validate two-way connectivity to every other silo that has already started. If some of the already joined silo do not answer him (potentially indicating a network connectivity problem with the new silo), the new silo is not allowed to join. This ensures that at least when a silo starts, there is full connectivity between all silos in the cluster (this is implemented).
 
@@ -69,13 +69,13 @@ Protocol:
 
 3. When silo S wants to write suspicion or death declaration for silo P:
  
-a. S reads the latest table content. If P is already dead, do nothing. Otherwise,
+     * S reads the latest table content. If P is already dead, do nothing. Otherwise,
 
-b. In the same transaction, write the changes to P's row as well as increment the version number and write it back to the table.
+     * In the same transaction, write the changes to P's row as well as increment the version number and write it back to the table.
 
-c. Both writes are conditioned with eTags.
+    * Both writes are conditioned with eTags.
 
-d. If transaction aborts due to eTag mismatch on either P's row or on the version row, attempt again.
+    * If transaction aborts due to eTag mismatch on either P's row or on the version row, attempt again.
 
 4. All writes to the table modify and increment the version row. That way all writes to the table are serialized (via serializing the updates to the version row) and since silos only increment the version number, the writes are also totally ordered in increasing order.
 
