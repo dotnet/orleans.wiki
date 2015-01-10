@@ -63,9 +63,7 @@ The basic membership protocol described above was later extended to support tota
 
 2. Protocol:
 		a. For implementation of this feature we utilize the support for batch transactions provided by Azure table (transactions over rows with the same partition key) or transactions in SQL server.
-
 		b. We add a membership-version row to the table that tracks table changes.
-
 		c. When silo S wants to write suspicion or death declaration for silo P:
 			i. S reads the latest table content. If P is already dead, do nothing. Otherwise,
 			ii. In the same transaction, write the changes to P's row as well as increment the version number and write it back to the table.
