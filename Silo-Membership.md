@@ -2,6 +2,8 @@ Orleans provides cluster management via a built-in membership protocol. The goal
 
 We describe the internal implementation of the Orleans's membership protocol below.
 
+### The Protocol:
+
 1. Upon startup every silo (worker role) writes itself into a well-known (passed via config) table in Azure Table Storage. We use Azure deployment Id as partition key and silo identity (ip:port:epoch) string as a row key (epoch is just time this server started in ticks). Thus ip:port:epoch is guaranteed to be unique in a given Orleans deployment.
 
 2. Silos monitor each other directly, via application pings, called “are you alive" heartbeats. Pings are sent as direct messages from silo to silo, over the same sockets that silos communicate. That way pings fully correlate with actual networking problem and server health. Every silos pings X other silos. A silo picks whom to ping by calculating consistent hashes on other silos identity, forming a virtual ring of all identities and picking X successor silos on the ring (this is a well-known distributed technique called consistent hashing and is widely used in many distributed hash tables, like Chord).
@@ -28,7 +30,7 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 9. We also implemented one optimization with the goal to reduce the frequency of periodical table reads and speed up all silos learning about new joining silos and dead silos. Every time any silo writes anything successfully to the table (suspicion, new join, …) he also broadcasts all other silos – “go and reread the table now”. It does NOT tell them what he wrote in the table (since it could already be outdated/wrong), it just tells them to re-read the table. That way we actually learn very quickly about membership changes without the need to wait the full periodic read cycle (we still need the periodic read, since the “re-read the table” message could in the worst case get lost).
 
-Properties of the membership protocol:
+### Properties of the membership protocol:
 
 10. Can handle any number of failures – our algorithm can handle any number of failures (that is, f<=n), including full cluster restart. This is in contrast with “traditional” Paxos based solutions, which require quorum, which is usually a majority. We have seen in production situations when more than half of the silos were down. Our system stayed functional, while Paxos based membership would not be able to make progress.
 
@@ -43,7 +45,8 @@ Properties of the membership protocol:
 15. Scale - the basic alg can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
 
 
-Extension to totally order membership views
+### Extension to totally order membership views:
+
 The basic membership protocol described above was later extended to support totally ordered membership views. We will briefly describe the reasons for this extension and how it is implemented. The extension does not change anything in the above design, just adds an additional property that all membership configurations are globally totally ordered. 
 	a. Why it is useful to totally order membership states?
 		a. This allows to serialize the joining of new silos to the cluster. That way, when a new silo joins the cluster it can validate two-way connectivity to every other silo that has already started. If some of the already joined silo do not answer him (potentially indicating a network connectivity problem with the new silo), the new silo is not allowed to join. This ensures that at least when a silo starts, there is full connectivity between all silos in the cluster (this is implemented).
@@ -60,12 +63,12 @@ The basic membership protocol described above was later extended to support tota
 	c. Scale - in the extended version of the protocol all writes are serialized on one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to membership table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
 
 
-Acknowledgements:
+### Acknowledgements:
+
 We would to acknowledge the contribution of Alex Kogan to the design and implementation of the first version of this protocol. This work was done as part of summer internship in Microsoft Research in the Summer of 2011.
 
 
-
-Configuration [this will probably go to configuration section, if we have one]:
+### Configuration:
 
 Membership protocol is configured via the Liveness element in the Globals section in OrleansConfiguration.xml
 The default values were tuned in years of production usage in Azure and we believe they represent good default settings. There is no need in general to change them.
