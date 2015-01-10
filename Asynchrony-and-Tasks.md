@@ -37,5 +37,6 @@ A grain activation performs work in chunks and finishes each chunk before it mov
 
  In other words, a reentrant activation may start executing another request while a previous request has not finished processing and has pending closures. Execution of turns of both requests are still limited to a single thread. So the activation is still executing one turn at a time, and each turn is executing on behalf of only one of the activation’s requests.
 
-TaskDone.Done Utility Property
+## TaskDone.Done Utility Property
+
 There is no “standard” way to conveniently return an already completed “void” Task, so Orleans sample code defines TaskDone.Done for that purposes.
