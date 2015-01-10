@@ -96,7 +96,7 @@ The default values were tuned in years of production usage in Azure and we belie
 
 Sample config element:
 
-    <Liveness ProbeTimeout = "5" TableRefreshTimeout ="10"  DeathVoteExpirationTimeout ="80" NumMissedProbesLimit = "3" NumProbedSilos="3" NumVotesForDeathDeclaration="2" />    
+    <Liveness ProbeTimeout = "5s" TableRefreshTimeout ="10s  DeathVoteExpirationTimeout ="80s" NumMissedProbesLimit = "3" NumProbedSilos="3" NumVotesForDeathDeclaration="2" />    
 
 
 There are 3 types of liveness implemented. The type of the liveness protocol is configured via the SystemStoreType attribute of the
