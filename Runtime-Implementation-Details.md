@@ -1,2 +1,2 @@
-### [Silo Membership] (Silo Membership)
+### [Silo Membership] (Silo-Membership)
 
