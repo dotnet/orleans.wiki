@@ -13,11 +13,16 @@ We describe the internal implementation of the Orleans's membership protocol bel
 4. If P has more than Z suspicions within K seconds, then S writes that P is dead into T’s row, and broadcasts a request for all silos to re-read the membership table (which they’ll do anyway periodically).
 
 5. In more details:
-	a. Suspicion is written to the Azure table, in a special column in the row corresponding to P. When S suspects P it writes: “at time TTT S suspected P”.
-	b. One suspicion is not enough to declare P as dead. You need Z suspicions from different silos in a configurable time windows (let’s say 3 minutes) to declare B as dead.
-	c. The suspicion is written using optimistic concurrency control based on Azure Table etags
-		i. The suspecting silo S reads the row of P
-		ii. If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
+
+	1. Suspicion is written to the Azure table, in a special column in the row corresponding to P. When S suspects P it writes: “at time TTT S suspected P”.
+
+	2. One suspicion is not enough to declare P as dead. You need Z suspicions from different silos in a configurable time windows (let’s say 3 minutes) to declare B as dead.
+	
+        3. The suspicion is written using optimistic concurrency control based on Azure Table etags
+		
+`               1. The suspecting silo S reads the row of P
+
+		2. If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
 		iii. Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
 		iv. In either case the write back uses the etag that was read, so the updates to this row are serialized. In case write failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead) .
 		v. At a high level this sequence of “read, local compute, write back” is a transaction. However, we are not using storage transactions to do that. “Transaction” code executes locally on a server and we use concurrency control with etags to ensure isolation and atomicity.
