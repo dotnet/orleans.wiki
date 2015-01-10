@@ -20,9 +20,9 @@ We describe the internal implementation of the Orleans's membership protocol bel
 	
         3. The suspicion is written using optimistic concurrency control based on Azure Table etags
 		
-               1. The suspecting silo S reads the row of P
+               a. The suspecting silo S reads the row of P.
 
-	      2. If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
+	       b. If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
 
 		3. Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
 
