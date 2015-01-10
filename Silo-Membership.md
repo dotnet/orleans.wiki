@@ -4,9 +4,9 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 ### The Protocol:
 
-1. Upon startup every silo (worker role) writes itself into a well-known (passed via config) table in Azure Table Storage. We use Azure deployment Id as partition key and silo identity (ip:port:epoch) string as a row key (epoch is just time this server started in ticks). Thus ip:port:epoch is guaranteed to be unique in a given Orleans deployment.
+1. Upon startup every silo writes itself into a well-known (passed via config) table in Azure Table Storage. We use Azure deployment id as partition key and silo identity (ip:port:epoch) as a row key (epoch is just time in ticks when this silo started). Thus ip:port:epoch is guaranteed to be unique in a given Orleans deployment.
 
-2. Silos monitor each other directly, via application pings, called “are you alive" heartbeats. Pings are sent as direct messages from silo to silo, over the same sockets that silos communicate. That way pings fully correlate with actual networking problem and server health. Every silos pings X other silos. A silo picks whom to ping by calculating consistent hashes on other silos identity, forming a virtual ring of all identities and picking X successor silos on the ring (this is a well-known distributed technique called consistent hashing and is widely used in many distributed hash tables, like Chord).
+2. Silos monitor each other directly, via application pings (“are you alive" heartbeats). Pings are sent as direct messages from silo to silo, over the same sockets that silos communicate. That way pings fully correlate with actual networking problems and server health. Every silo pings X other silos. A silo picks whom to ping by calculating consistent hashes on other silos identity, forming a virtual ring of all identities and picking X successor silos on the ring (this is a well-known distributed technique called consistent hashing and is widely used in many distributed hash tables, like [Chord DHT] (http://en.wikipedia.org/wiki/Chord_(peer-to-peer)) ).
 
 3. If a silo S does not get Y ping replies in a row from a monitored servers P, it start suspecting it by writing its timestamped suspicion into P’s row in the table.
 
