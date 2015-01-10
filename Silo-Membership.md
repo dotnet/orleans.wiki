@@ -44,11 +44,11 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 12. **Traffic to the table is very light** - The actual pings go directly between servers and not to the table. This would generate a lot of traffic plus would be less accurate from the failure detection perspective - if a silo could not reach the table, it would miss to write its I am alive heartbeat and others would kill him. 
 
-13. **Tunable accuracy vs. completeness** – [both perfect and accurate failure detection is not possible in general] (http://www.cs.yale.edu/homes/aspnes/pinewiki/FailureDetectors.html). One wants to tradeoff accuracy (don’t want to declare as dead a silo that is really alive) with completeness (want to declare dead as soon as possible a silo who is indeed dead). The configurable #votes to declare dead and  #missed pings allows to trade those two.
+13. **Tunable accuracy vs. completeness** – [both perfect and accurate failure detection is not possible in general] (http://www.cs.yale.edu/homes/aspnes/pinewiki/FailureDetectors.html). One wants to tradeoff accuracy (don’t want to declare a silo that is really alive as dead) with completeness (want to declare dead a silo that is indeed dead as soon as possible). The configurable #votes to declare dead and  #missed pings allows to trade those two.
 
-14. **What happens if the table is not accessible for some time** (Azure storage is down, unavailable, or there are communication problems with it) – we will NOT declare anyone dead in such a case.  Currently operational silos will keep working without any problems. We won't be able to declare a silo dead (if we detected some silo is dead via missed pings we won’t be able to write this fact to the table) and also won't be able to allow new silos to join. So completeness will suffer, but accuracy will not - partitioning from the table will never cause us to declare silo as dead by mistake. Also, in the case of a partial network partition (if some silos can access the table and some not), it could happen that we will declare a dead silo as dead, but it will take some time until all other silos learned about it. So detection could be later, but we will never wrongly kill someone due to table un-availability.
+14. **What happens if the table is not accessible for some time** (Azure storage is down, unavailable, or there are communication problems with it) – our protocol NOT declare anyone dead in such a case.  Currently operational silos will keep working without any problems. However, we won't be able to declare a silo dead (that is, if we detected some silo is dead via missed pings we won’t be able to write this fact to the table) and also won't be able to allow new silos to join. So completeness will suffer, but accuracy will not - partitioning from the table will never cause us to declare silo as dead by mistake. Also, in the case of a partial network partition (if some silos can access the table and some not), it could happen that we will declare a dead silo as dead, but it will take some time until all other silos learn about it. So detection could be delayed, but we will never wrongly kill someone due to table un-availability.
 
-15. **Scale** - the basic alg can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
+15. **Scale** - the basic protocol can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
 
 
 ### Extension to totally order membership views:
@@ -57,13 +57,13 @@ The basic membership protocol described above was later extended to support tota
 
 **Why it is useful to totally order membership views?**
 
-* This allows to serialize the joining of new silos to the cluster. That way, when a new silo joins the cluster it can validate two-way connectivity to every other silo that has already started. If some of the already joined silo do not answer him (potentially indicating a network connectivity problem with the new silo), the new silo is not allowed to join. This ensures that at least when a silo starts, there is full connectivity between all silos in the cluster (this is implemented).
+* This allows to serialize the joining of new silos to the cluster. That way, when a new silo joins the cluster it can validate two-way connectivity to every other silo that has already started. If some of the already joined silos do not answer it (potentially indicating a network connectivity problem with the new silo), the new silo is not allowed to join. This ensures that at least when a silo starts, there is a full connectivity between all silos in the cluster (this is implemented).
 
-* Higher level protocols in the silo, such as distributed grain directory, can utilize the fact that membership views are ordered and use this information to perform smarter duplicate activations resolution. In particular, when directory finds out that 2 activations were created when membership was in flux, it may decide to deactivate the older activation that was created based on now-outdated membership information (this is currently not implemented).
+* Higher level protocols in the silo, such as distributed grain directory, can utilize the fact that membership views are ordered and use this information to perform smarter duplicate activations resolution. In particular, when directory finds out that 2 activations were created when membership was in flux, it may decide to deactivate the older activation that was created based on the now-outdated membership information (this is currently not implemented).
 
 **Protocol:**
 
-1. For implementation of this feature we utilize the support for batch transactions provided by Azure table (transactions over rows with the same partition key) or transactions in SQL server.
+1. For implementation of this feature we utilize the support for [batch transactions provided by Azure table] (http://msdn.microsoft.com/en-us/library/azure/dd894038.aspx) (transactions over rows with the same partition key) or transactions in SQL server.
 
 2. We add a membership-version row to the table that tracks table changes.
 
@@ -81,7 +81,7 @@ The basic membership protocol described above was later extended to support tota
 
 **Scale:**
 
-In the extended version of the protocol all writes are serialized on one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to membership table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
+In the extended version of the protocol all writes are serialized via one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to the table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
 
 
 ### Acknowledgements:
