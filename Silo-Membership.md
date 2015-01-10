@@ -20,15 +20,15 @@ We describe the internal implementation of the Orleans's membership protocol bel
 	
         3. The suspicion is written using optimistic concurrency control based on Azure Table etags
 		
-               1. The suspecting silo S reads the row of P.
+               * The suspecting silo S reads the row of P.
 
-	       2. If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
+	       * If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
 
-	       3. Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
+	        * Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
 
-		4. In either case the write back uses the etag that was read, so the updates to this row are serialized. In case write failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead) .
+		* In either case the write back uses the etag that was read, so the updates to this row are serialized. In case write failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead) .
 
-		5. At a high level this sequence of “read, local compute, write back” is a transaction. However, we are not using storage transactions to do that. “Transaction” code executes locally on a server and we use concurrency control with etags to ensure isolation and atomicity.
+		* At a high level this sequence of “read, local compute, write back” is a transaction. However, we are not using storage transactions to do that. “Transaction” code executes locally on a server and we use concurrency control with etags to ensure isolation and atomicity.
 
 6. In addition, every silo periodically reads the whole table. That way silos learn about new silos joining, about other silos being declared dead.
 
