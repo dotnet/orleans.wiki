@@ -16,15 +16,13 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 	1. Suspicion is written to the Azure table, in a special column in the row corresponding to P. When S suspects P it writes: “at time TTT S suspected P”.
 
-	2. One suspicion is not enough to declare P as dead. You need Z suspicions from different silos in a configurable time windows (let’s say 3 minutes) to declare B as dead.
-	
-        3. The suspicion is written using optimistic concurrency control based on Azure Table etags
+	2. One suspicion is not enough to declare P as dead. You need Z suspicions from different silos in a configurable time windows (let’s say 3 minutes) to declare B as dead. The suspicion is written using optimistic concurrency control based on Azure Table etags
 		
-               * The suspecting silo S reads the row of P.
+                * The suspecting silo S reads the row of P.
 
-	       * If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
+                * If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds himself to list of suspectors and also writes in the Status column for P – Dead. 
 
-	        * Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
+                * Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
 
 		* In either case the write back uses the etag that was read, so the updates to this row are serialized. In case write failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead) .
 
