@@ -2,11 +2,9 @@ Orleans provides a higher-level programming model than existing .NET libraries, 
 
  This section provides an introduction to Orleans for developers planning to write new applications. It covers the Orleans architecture, describes the key concepts in some detail, and provides basic information on how to build, deploy, and run an Orleans application.
 
-Orleans Setup for Developers
+[Orleans Setup for Developers](Orleans-Setup-for-Developers)
 
-Getting Started with Orleans
-
-Core Concepts
+[Core Concepts] (Core-Concepts)
 
 Asynchrony and Tasks
 
