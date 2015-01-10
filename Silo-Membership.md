@@ -24,7 +24,7 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
         * Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
 
-	* In either case the write back uses the etag that was read, so the updates to this row are serialized. In case write failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead) .
+	* In either case the write back uses the etag that was read, so the updates to this row are serialized. In case write failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead).
 
 	* At a high level this sequence of “read, local compute, write back” is a transaction. However, we are not using storage transactions to do that. “Transaction” code executes locally on a server and we use concurrency control with etags to ensure isolation and atomicity.
 
@@ -34,11 +34,11 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 8. **Enforcing Perfect Failure detection** – it is theoretically possible that a silo will be declared dead if it lost communication with other silos, while the silo process is still running. To solve this problem once the silo is declared dead (there were enough suspectors that decided to declare him dead) it is considered dead by everyone, even if it is in fact not dead (just partitioned temporarily or heartbeat messages got lost). Everyone stops communicating with it and once it learns that itis dead (by reading its own new status from the table) it commits suicide. Azure infrastructure will restart it as a new process with new epoch name.
 
-9. **Optimization  to reduce the frequency of periodical table reads and speed up all silos learning about new joining silos and dead silos**. Every time any silo writes anything successfully to the table (suspicion, new join, …) he also broadcasts all other silos – “go and reread the table now”. It does NOT tell them what he wrote in the table (since it could already be outdated/wrong), it just tells them to re-read the table. That way we actually learn very quickly about membership changes without the need to wait the full periodic read cycle (we still need the periodic read, since the “re-read the table” message could in the worst case get lost).
+9. **Optimization  to reduce the frequency of periodical table reads and speed up all silos learning about new joining silos and dead silos**. Every time any silo writes anything successfully to the table (suspicion, new join, …) he also broadcasts all other silos – “go and reread the table now”. The silo does NOT tell others what it wrote in the table (since it could already be outdated/wrong), it just tells them to re-read the table. That way we learn very quickly about membership changes without the need to wait for the full periodic read cycle (we still need the periodic read, since the “re-read the table” message could in the worst case get lost).
 
 ### Properties of the membership protocol:
 
-10. **Can handle any number of failures **– our algorithm can handle any number of failures (that is, f<=n), including full cluster restart. This is in contrast with “traditional” Paxos based solutions, which require quorum, which is usually a majority. We have seen in production situations when more than half of the silos were down. Our system stayed functional, while Paxos based membership would not be able to make progress.
+10. **Can handle any number of failures ** – our algorithm can handle any number of failures (that is, f<=n), including full cluster restart. This is in contrast with “traditional” Paxos based solutions, which require quorum, which is usually a majority. We have seen in production situations when more than half of the silos were down. Our system stayed functional, while Paxos based membership would not be able to make progress.
 
 11. **Using reliable storage to store the consensus view** - in a sense our protocol outsources the hard problem of distributed consensus to the cloud. We perform failure detection directly in a peer to peer fashion between the silos but store the membership view in a reliable storage and use the concurrency control mechanism provided by this storage to reach agreement of who is alive and who is dead. By that we fully utilize the power of the underlying cloud platform, using it truly as "platform as a service".
 
@@ -48,31 +48,38 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 14. **What happens if the table is not accessible for some time** (Azure storage is down, unavailable, or there are communication problems with it) – we will NOT declare anyone dead in such a case.  Currently operational silos will keep working without any problems. We won't be able to declare a silo dead (if we detected some silo is dead via missed pings we won’t be able to write this fact to the table) and also won't be able to allow new silos to join. So completeness will suffer, but accuracy will not - partitioning from the table will never cause us to declare silo as dead by mistake. Also, in the case of a partial network partition (if some silos can access the table and some not), it could happen that we will declare a dead silo as dead, but it will take some time until all other silos learned about it. So detection could be later, but we will never wrongly kill someone due to table un-availability.
 
-15. **Scale ** - the basic alg can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
+15. **Scale** - the basic alg can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
 
 
 ### Extension to totally order membership views:
 
 The basic membership protocol described above was later extended to support totally ordered membership views. We will briefly describe the reasons for this extension and how it is implemented. The extension does not change anything in the above design, just adds an additional property that all membership configurations are globally totally ordered. 
 
-1. Why it is useful to totally order membership states?
+Why it is useful to totally order membership states?
 
 * This allows to serialize the joining of new silos to the cluster. That way, when a new silo joins the cluster it can validate two-way connectivity to every other silo that has already started. If some of the already joined silo do not answer him (potentially indicating a network connectivity problem with the new silo), the new silo is not allowed to join. This ensures that at least when a silo starts, there is full connectivity between all silos in the cluster (this is implemented).
 
 * Higher level protocols in the silo, such as distributed grain directory, can utilize the fact that membership views are ordered and use this information to perform smarter duplicate activations resolution. In particular, when directory finds out that 2 activations were created when membership was in flux, it may decide to deactivate the older activation that was created based on now-outdated membership information (this is currently not implemented).
 
-2. Protocol:
-		a. For implementation of this feature we utilize the support for batch transactions provided by Azure table (transactions over rows with the same partition key) or transactions in SQL server.
-		b. We add a membership-version row to the table that tracks table changes.
-		c. When silo S wants to write suspicion or death declaration for silo P:
-			i. S reads the latest table content. If P is already dead, do nothing. Otherwise,
-			ii. In the same transaction, write the changes to P's row as well as increment the version number and write it back to the table.
-			iii. Both writes are conditioned with eTags.
-			iv. If transaction aborts due to eTag mismatch on either P's row or on the version row, attempt again.
+Protocol:
 
-		d. All writes to the table modify and increment the version row. That way all writes to the table are serialized (via serializing the updates to the version row) and since silos only increment the version number, the writes are also totally ordered in increasing order.
+1. For implementation of this feature we utilize the support for batch transactions provided by Azure table (transactions over rows with the same partition key) or transactions in SQL server.
 
-3. Scale - in the extended version of the protocol all writes are serialized on one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to membership table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
+2. We add a membership-version row to the table that tracks table changes.
+
+3. When silo S wants to write suspicion or death declaration for silo P:
+ 
+a. S reads the latest table content. If P is already dead, do nothing. Otherwise,
+
+b. In the same transaction, write the changes to P's row as well as increment the version number and write it back to the table.
+
+c. Both writes are conditioned with eTags.
+
+d. If transaction aborts due to eTag mismatch on either P's row or on the version row, attempt again.
+
+4. All writes to the table modify and increment the version row. That way all writes to the table are serialized (via serializing the updates to the version row) and since silos only increment the version number, the writes are also totally ordered in increasing order.
+
+5. Scale - in the extended version of the protocol all writes are serialized on one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to membership table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
 
 
 ### Acknowledgements:
