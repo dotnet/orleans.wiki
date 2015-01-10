@@ -38,7 +38,7 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 ### Properties of the membership protocol:
 
-10. **Can handle any number of failures ** – our algorithm can handle any number of failures (that is, f<=n), including full cluster restart. This is in contrast with “traditional” [Paxos] (http://en.wikipedia.org/wiki/Paxos_(computer_science)) based solutions, which require quorum, which is usually a majority. We have seen in production situations when more than half of the silos were down. Our system stayed functional, while Paxos based membership would not be able to make progress.
+10. **Can handle any number of failures ** – our algorithm can handle any number of failures (that is, f<=n), including full cluster restart. This is in contrast with “traditional” [Paxos] (http://en.wikipedia.org/wiki/Paxos_(computer_science)#Number_of_processors) based solutions, which require quorum, which is usually a majority. We have seen in production situations when more than half of the silos were down. Our system stayed functional, while Paxos based membership would not be able to make progress.
 
 11. **Using reliable storage to store the consensus view** - in a sense our protocol outsources the hard problem of distributed consensus to the cloud. We perform failure detection directly in a peer to peer fashion between the silos but store the membership view in a reliable storage and use the concurrency control mechanism provided by this storage to reach agreement of who is alive and who is dead. By that we fully utilize the power of the underlying cloud platform, using it truly as "Platform as a Service".
 
