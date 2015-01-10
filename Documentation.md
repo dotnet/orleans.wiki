@@ -1,5 +1,3 @@
-# **Orleans Documentation**
-
 ### [Introduction](Introduction)
 
 ### [Prerequisites](Prerequisites)
