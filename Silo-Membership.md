@@ -38,7 +38,7 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 ### Properties of the membership protocol:
 
-10. **Can handle any number of failures ** – our algorithm can handle any number of failures (that is, f<=n), including full cluster restart. This is in contrast with “traditional” Paxos based solutions, which require quorum, which is usually a majority. We have seen in production situations when more than half of the silos were down. Our system stayed functional, while Paxos based membership would not be able to make progress.
+10. **Can handle any number of failures ** – our algorithm can handle any number of failures (that is, f<=n), including full cluster restart. This is in contrast with “traditional” [Paxos] (http://en.wikipedia.org/wiki/Paxos_(computer_science)) based solutions, which require quorum, which is usually a majority. We have seen in production situations when more than half of the silos were down. Our system stayed functional, while Paxos based membership would not be able to make progress.
 
 11. **Using reliable storage to store the consensus view** - in a sense our protocol outsources the hard problem of distributed consensus to the cloud. We perform failure detection directly in a peer to peer fashion between the silos but store the membership view in a reliable storage and use the concurrency control mechanism provided by this storage to reach agreement of who is alive and who is dead. By that we fully utilize the power of the underlying cloud platform, using it truly as "Platform as a Service".
 
@@ -48,7 +48,7 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 14. **What happens if the table is not accessible for some time** (Azure storage is down, unavailable, or there are communication problems with it) – our protocol NOT declare anyone dead in such a case.  Currently operational silos will keep working without any problems. However, we won't be able to declare a silo dead (that is, if we detected some silo is dead via missed pings we won’t be able to write this fact to the table) and also won't be able to allow new silos to join. So completeness will suffer, but accuracy will not - partitioning from the table will never cause us to declare silo as dead by mistake. Also, in the case of a partial network partition (if some silos can access the table and some not), it could happen that we will declare a dead silo as dead, but it will take some time until all other silos learn about it. So detection could be delayed, but we will never wrongly kill someone due to table un-availability.
 
-15. **Scale** - the basic protocol can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional Paxos based solutions, such as group communication protocols, which are known not to scale beyond tens.
+15. **Scale** - the basic protocol can handle thousands and probably even tens of thousands of servers. This is in contrast with traditional [Paxos] (http://en.wikipedia.org/wiki/Paxos_(computer_science)) based solutions, such as group communication protocols, which are known not to scale beyond tens.
 
 
 ### Extension to totally order membership views:
