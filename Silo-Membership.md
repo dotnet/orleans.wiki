@@ -104,7 +104,7 @@ Sample config element:
 There are 3 types of liveness implemented. The type of the liveness protocol is configured via the SystemStoreType attribute of the
 SystemStore element in the Globals section in OrleansConfiguration.xml
 
-1. MembershipTableGrain - membership table is stored in a grain on primary silo. This is a dev. setup.
+1. MembershipTableGrain - membership table is stored in a grain on primary silo. This is development setup.
 
 2. AzureTable - membership table is stored in Azure table
 
