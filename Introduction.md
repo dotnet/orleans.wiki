@@ -24,7 +24,7 @@ For the last decade, Erlang has been the most popular implementation of the trad
 
 The project we have codenamed "Orleans" is an implementation of an improved actor model that borrows heavily from Erlang and distributed objects systems, adds static typing, message indirection and actor virtualization, exposing them in an integrated programming model. Whereas Erlang is a pure functional language with its own custom VM, the "Orleans" programming model directly leverages .NET and its object-oriented capabilities.
 
-Project "Orleans" has been used in production within Microsoft for over 2.5 years (as of spring 2014), serving as the programming model for the Halo Reach and Halo 4 backend services.
+Project "Orleans" has been used in production within Microsoft since fall 2012, serving as the programming model for the Halo Reach and Halo 4 backend services.
 
 [Read the MSR Technical Report on Orleans](http://research.microsoft.com/pubs/210931/Orleans-MSR-TR-2014-41.pdf)
 
