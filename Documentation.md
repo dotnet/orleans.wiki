@@ -22,7 +22,7 @@ This section will introduce the basic concepts of the Orleans programming model 
 
 ### [Runtime Implementation Details] (Runtime-Implementation-Details)
 
-This section describes some of the internal runtime implementation details. Reading this section is not required to be able to use Orleans, but if you are interested to understand deeper how certain parts of Orleans are implemented, you will fins this section useful.
+This section describes some of the internal runtime implementation details. Reading this section is not required to be able to use Orleans, but if you are interested to gain a deeper understanding of how certain parts of Orleans are implemented, you will find this section useful.
 
 ### [Orleans Configuration Guide] (Orleans-Configuration-Guide)
 
