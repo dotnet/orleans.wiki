@@ -49,13 +49,13 @@ At this point, we have everything we need except some actual Orleans-based code.
 
  In addition to the Dev/Test host, there are two more Orleans projects, and we should create one of each in our solution:
 
-New DevTest 4.png
+![New DevTest 4.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=orleans&DownloadId=810088)
 
  Once you have them in your solution, make sure to add a reference to the grain interface project from each of the other projects: the host, which will contain our client code, and the grain collection project. 
 
  Add a project dependency (not a project reference) on the grain collection to the host project, so that it is automatically (re-)built when starting the debugger.
 
-New DevTest 7.png
+![New DevTest 7.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=orleans&DownloadId=810091)
 
  Open the IGrain1.cs file and add a method 'SayHello()' to it. We should have something like this:
 
@@ -97,7 +97,7 @@ Next, we turn our attention to the grain implementation, which is found in Grain
 
  That's it! Hit F5, let the silo initialization code take its time. This will take a few seconds, maybe as much as ten, and there will be a lot of log messages printed. At the very end, you should see the printout of the greeting.
 
-New DevTest 6.png
+![New DevTest 6.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=orleans&DownloadId=810090)
 
  These are the essential steps to create and run Orleans-based code: define communication interfaces, implement them using grain classes, and write some client code to communicate with the grains in order to test them. In a realistic production environment, the grain code would be deployed in a silo hosted by Windows Azure or Windows Server and the client would most likely be a Web site or service using Orleans for the backend logic. However, that is just about making different configuration choices - the code in the simplified environment is the same as in the production environment.
 
