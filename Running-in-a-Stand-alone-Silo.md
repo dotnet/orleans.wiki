@@ -67,5 +67,5 @@ public Task<string> SayHello(string greeting)
 
 So far, we've only seen one single grain type and a single instance of that type. It has served to keep things simple for the purpose of explaining how the environment works, but it is not typical of Orleans code. In the next tutorial, we will see something more realistic.
 
-[A Service is a Collection of Communicating Actors] (A-Service-is-a-Collection-of-Communicating-Actors)
+[Actor Identity] (Actor Identity)
 
