@@ -2,17 +2,18 @@ In this tutorial, we will walk through the steps to get the simplest possible Or
 
  Before we start, there are three Orleans concepts that you will run into in this tutorial: that of a grain, a communication interface, and a silo.
 
-**Grains **form the core of the Orleans programming model - they are distributed virtual actors. Grains are .NET classes that derive from a particular base class. It is easy to think about actors as objects that get dynamically instantiated on different servers and can invoke each other. They are distributed because interactions with grains may happen across process and computer boundaries, virtual because a particular grain may not be loaded in memory when another component sends it a message. If not present, the grain will be activated on-demand.
+**Grains** form the core of the Orleans programming model - they are distributed virtual actors. Grains are .NET classes that derive from a particular base class. It is easy to think about actors as objects that get dynamically instantiated on different servers and can invoke each other. They are distributed because interactions with grains may happen across process and computer boundaries, virtual because a particular grain may not be loaded in memory when another component sends it a message. If not present, the grain will be activated on-demand.
 
 **Communication interfaces** describe how to communicate with grains. They are .NET interfaces extending a particular base interface.
 
-**Silos **are containers of grains, potentially millions of grains in a single silo. Typically, you will run one silo per machine, but it sometimes make sense to run more than one on a single machine, when testing, for example.
+**Silos** are containers of grains, potentially millions of grains in a single silo. Typically, you will run one silo per machine, but it sometimes make sense to run more than one on a single machine, when testing, for example.
 
 ## Getting Started
 
 After starting either Visual Studio 2012 or 2013, go to create a new project. Under "Visual C#," you should see the following:
 
 New DevTest 1.png
+![](New DevTest 1.png)
 
  Choose the Orleans Dev/Test Host project type, create a directory for the solution, and create the project:
 
