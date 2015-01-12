@@ -12,12 +12,11 @@ In this tutorial, we will walk through the steps to get the simplest possible Or
 
 After starting either Visual Studio 2012 or 2013, go to create a new project. Under "Visual C#," you should see the following:
 
-New DevTest 1.png
-![](New DevTest 1.png)
+![New DevTest 1.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=orleans&DownloadId=810085)
 
  Choose the Orleans Dev/Test Host project type, create a directory for the solution, and create the project:
 
-New DevTest 2.png
+![New DevTest 2.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=orleans&DownloadId=810086)
 
  The project is just a console application populated with code that helps you host a silo in an environment that is "developer friendly," i.e. where everything runs in a single process.
 
