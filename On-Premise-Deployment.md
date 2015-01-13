@@ -270,18 +270,18 @@ Machine Specific  Contains only the data for a single machine. If there are four
 Combined  Contains all of the data for all machines consolidated into a single file.  “ConsolidatedPerfData-“ + the Date/Time stamp. 
 
 
-Gathering Orleans Log Files
+## Gathering Orleans Log Files
 To retrieve all log files from deployment silos and store them in the specified output folder, run the GatherOrleansSiloLogs.ps1 script.
 
  If you have used a deployment manifest file named something other than the default, specify it on the command line. You may also specify an output folder where the collected log files will be stored otherwise a .\logs subdirectory will be used by default.
 
-.\GatherOrleansSiloLogs.ps1 .\Deployment.xml 
-.\GatherOrleansSiloLogs.ps1 .\Deployment.xml .\MyLogs
+    .\GatherOrleansSiloLogs.ps1 .\Deployment.xml 
+    .\GatherOrleansSiloLogs.ps1 .\Deployment.xml .\MyLogs
 
-Removing Orleans 
+## Removing Orleans 
 When it is time to remove an Orleans deployment, use the UndeployOrleansSilos.ps1 script. 
 
  If you have used a deployment manifest file named something other than the default, specify it on the command line.
 
-.\UnDeployOrleansSilos.ps1 .\Deployment.xml
+    .\UnDeployOrleansSilos.ps1 .\Deployment.xml
 
