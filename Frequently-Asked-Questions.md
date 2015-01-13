@@ -2,19 +2,6 @@
 
 These questions pertain to Project "Orleans," not the samples project on CodePlex.
 
-## Does Microsoft support Orleans?
-
-Orleans is currently available only as a preview release and is provided on an as-is basis. That said, we will do our best to support your efforts evaluating Orleans and providing us with feedback.
-
-## Can I get a "Go Live" License?
-
-A Go Live licence is included in the Refresh build of the preview.
-
-## When will Orleans be production ready?
-
-From a code quality perspective, Orleans has been production ready and used in production for over two years. That said, we are not in a position, at this time, to make any commitments around productization plans for Orleans. The preview is made available for the express purpose of soliciting feedback to guide our planning around level and direction of investments into the technology. Until we have that feedback and have been able to analyze it, we will not be able to make any announcements.
-
-
 ## When should I use a grain and when should I use a plain old object?
 
  There are two ways to answer this, from a runtime behavior perspective, and from a modeling perspective.
