@@ -17,3 +17,5 @@ This section covers a number of topics that are intended for the advanced user o
 [Runtime Monitoring] (Runtime-Monitoring)
 
 [Application Bootstrap within a Silo] (Application-Bootstrap-within-a-Silo)
+
+[Configuring .NET Garbage Collection] [Configuring-Garbage-Collection]
