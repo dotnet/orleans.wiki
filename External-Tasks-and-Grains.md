@@ -89,19 +89,15 @@ For reference, this is a sample of one of the many canonical unit test case(s) w
 ## Summary
 
 
-What are you trying to do? 
-
-How to do it 
-
-Not block compute threads during external IO calls  Task.Factory.FromAsync  
-Run background work on .NET thread-pool threads. No grain code or grain calls allowed.  Task.Run  
-Run worker task from grain code with Orleans turn-based concurrency guarantees.  Task.Factory.StartNew  
-Timeouts for executing work items  Task.Delay + Task.WhenAny  
-Grain interface  Method return types = Task or Task<T> 
-Use with async/await  The normal .NET Task-Async programming model. Supported & recommended  
+  
 
 
-First Header  | Second Header
+
+What are you trying to do?   | How to do it 
 ------------- | -------------
-Content Cell  | Content Cell
-Content Cell  | Content Cell
+Not block compute threads during external IO calls  |  Task.Factory.FromAsync 
+Run background work on .NET thread-pool threads. No grain code or grain calls allowed.  |  Task.Run
+Run worker task from grain code with Orleans turn-based concurrency guarantees. | Task.Factory.StartNew  
+Timeouts for executing work items  | Task.Delay + Task.WhenAny  
+Grain interface | Method return types = Task or Task<T> 
+Use with async/await | The normal .NET Task-Async programming model. Supported & recommended  
