@@ -32,7 +32,7 @@ This section describes some of the internal runtime implementation details. Read
 
  Some of the most common questions around Orleans, with answers.
 
-### [Orleans Best Practices] (Orleans-Best-Practices)
+### [Orleans Best Practices] (https://orleans.codeplex.com/downloads/get/1010231#)
 
  A collection of tips and trick to help design, build, and run an Orleans-based application.
 
