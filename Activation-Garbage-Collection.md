@@ -35,6 +35,7 @@ Unit Suffixes
 Any length of time in the configuration XML file may use a suffix that specifies a unit of time:
 
 Suffix  | Unit 
+------------- | -------------
 none  | millisecond(s)  
 ms  | millisecond(s)  
 s  | second(s)  
