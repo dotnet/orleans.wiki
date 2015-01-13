@@ -18,4 +18,4 @@ This section covers a number of topics that are intended for the advanced user o
 
 [Application Bootstrap within a Silo] (Application-Bootstrap-within-a-Silo)
 
-[Configuring .NET Garbage Collection] (Configuring-Garbage-Collection)
+[Configuring .NET Garbage Collection] (Configuring-.NET-Garbage-Collection)
