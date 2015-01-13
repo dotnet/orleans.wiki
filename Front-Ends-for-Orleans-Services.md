@@ -1,6 +1,6 @@
 Exposing silo gateway ports as public endpoints of an Orleans cluster is not recommended. Instead, Orleans is intended to be fronted by your own API.
 
- Creating an HTTP API, or web application is a common scenario. Let's extend the Employee/Manager scenario from the  (Declarative-Persistence) walk-through to see what steps are required to publish grain data over HTTP.
+ Creating an HTTP API, or web application is a common scenario. Let's extend the Employee/Manager scenario from the  [Declarative-Persistence](Declarative-Persistence) walk-through to see what steps are required to publish grain data over HTTP.
 
 Creating the ASP.NET application
 First, you should add a new ASP.NET Web Application to your solution:
