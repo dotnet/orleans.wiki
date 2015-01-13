@@ -18,9 +18,11 @@ In many cases, the deep copying is unnecessary. For instance, a possible scenari
  In such a scenario, there is no need to copy either the request or response byte arrays. Unfortunately, the Orleans runtime can't figure this out by itself, since it can't tell whether or not the arrays are modified later on by the web front-end or by the grain. In the best of all possible worlds, we'd have some sort of .NET mechanism for indicating that a value is no longer modified; lacking that, we've added an Orleans-specific mechanism for this: the Immutable<T> wrapper class.
 
 **Immutable<T>**
+
 The Orleans.Concurrency.Immutable<T> wrapper class is used to indicate that a value may be considered immutable; that is, the underlying value will not be modified, so no copying is required for safe sharing. Note that using Immutable<T> implies that neither the provider of the value nor the recipient of the value will modify it in the future; it is not a one-sided commitment, but rather a mutual dual-side commitment.
 
 **Using Immutable<T>**
+
 Using Immutable<T> is simple: in your grain interface, instead of passing T, pass Immutable<T>. For instance, in the above described scenario, the grain method that was:
 
 
@@ -52,6 +54,7 @@ Using Immutable<T> is simple: in your grain interface, instead of passing T, pas
 
 
 **What Is Immutable?**
+
 For the purposes of the Immutable<> class, immutability is a rather strict statement: the contents of the data item will not be modified in any way that could change the item's semantic meaning, or that would interfere with another thread simultaneously accessing the item. The safest way to ensure this is to simply not modify the item at all: bitwise immutability, rather than logical immutability. 
 
  In some cases it is safe to relax this to logical immutability, but care must be taken to ensure that the mutating code is properly thread-safe; because dealing with multithreading is complex, and uncommon in an Orleans context, we strongly recommend against this approach and recommend sticking to bitwise immutability.
