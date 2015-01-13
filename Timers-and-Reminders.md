@@ -3,12 +3,12 @@ The Orleans runtime provides two mechanisms, called timers and reminders, that e
 # Timers
 
 ## Description
-**Timers **are used to create periodic grain behavior that isn't required to span multiple activations (instantiations of the grain). It is essentially identical to the standard .**NET System.Threading.Timer **class. In addition, it is subject to single threaded execution guarantees within the grain activation that it operates. 
+**Timers** are used to create periodic grain behavior that isn't required to span multiple activations (instantiations of the grain). It is essentially identical to the standard .**NET System.Threading.Timer** class. In addition, it is subject to single threaded execution guarantees within the grain activation that it operates. 
 
  Each activation may have zero or more timers associated with it. The runtime executes each timer routine within the runtime context of the activation that it is associated with.
 
 ## Usage
-To start a timer, use the **Grain.RegisterTimer **method, which returns an  **IDisposable **reference:
+To start a timer, use the **Grain.RegisterTimer** method, which returns an  **IDisposable** reference:
 
     protected IDisposable RegisterTimer(Func<object, Task> asyncCallback, object state, TimeSpan dueTime, TimeSpan period)
 
@@ -24,8 +24,8 @@ To start a timer, use the **Grain.RegisterTimer **method, which returns an  **ID
  Important Considerations
 
 * When activation collection is enabled, the execution of a timer callback does not change the activation's state from idle to in use. This means that a timer cannot be used to postpone deactivation of otherwise idle activations. 
-* The period passed to **Grain.RegisterTimer **is the amount of time that passes from the moment the Task returned by **asyncCallback **is resolved to the moment that the next invocation of **asyncCallback **should occur. This not only makes it impossible for successive calls to **asyncCallback **to overlap but also makes it so that the length of time **asyncCallback **takes to complete affects the frequency at which **asyncCallback **is invoked. This is an important deviation from the semantics of **System.Threading.Timer**. 
-* Each invocation of **asyncCallback **is delivered to an activation on a separate turn and will never run concurrently with other turns on the same activation. Note however, **asyncCallback **invocations are not delivered as messages and are thus not subject to message interleaving semantics. This means that invocations of **asyncCallback **should be considered to behave as if running on a reentrant grain with respect to other messages to that grain.
+* The period passed to **Grain.RegisterTimer** is the amount of time that passes from the moment the Task returned by **asyncCallback** is resolved to the moment that the next invocation of **asyncCallback** should occur. This not only makes it impossible for successive calls to **asyncCallback** to overlap but also makes it so that the length of time **asyncCallback** takes to complete affects the frequency at which **asyncCallback** is invoked. This is an important deviation from the semantics of **System.Threading.Timer**. 
+* Each invocation of **asyncCallback** is delivered to an activation on a separate turn and will never run concurrently with other turns on the same activation. Note however, **asyncCallback** invocations are not delivered as messages and are thus not subject to message interleaving semantics. This means that invocations of **asyncCallback** should be considered to behave as if running on a reentrant grain with respect to other messages to that grain.
 
 # Reminders
 
@@ -61,7 +61,7 @@ A grain that uses reminders must implement the **IRemindable.RecieveReminder **m
     }
 
 
- To start a reminder, use the **GrainBase.RegisterOrUpdateReminder** method, which returns an **IOrleansReminder **object:
+ To start a reminder, use the **GrainBase.RegisterOrUpdateReminder** method, which returns an **IOrleansReminder** object:
 
 
      protected Task<IOrleansReminder> RegisterOrUpdateReminder(string reminderName, TimeSpan dueTime, TimeSpan period)
@@ -78,7 +78,7 @@ A grain that uses reminders must implement the **IRemindable.RecieveReminder **m
 
 reminder is the handle object returned by **Grain.RegisterOrUpdateReminder**.
 
- Instances of **IOrleansReminder **aren't guaranteed to be valid beyond the lifespan of an activation. If you wish to identify a reminder in a way that persists, use a string containing the reminder's name.
+ Instances of **IOrleansReminder** aren't guaranteed to be valid beyond the lifespan of an activation. If you wish to identify a reminder in a way that persists, use a string containing the reminder's name.
 
  If you only have the reminder's name and need the corresponding instance of  **IOrleansReminder**, call the **Grain.GetReminder** method:
 
