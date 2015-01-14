@@ -1,2 +1,2 @@
-### [Silo Membership] (Silo-Membership)
+### [Cluster Management] (Silo-Membership)
 
