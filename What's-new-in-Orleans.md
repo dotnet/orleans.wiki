@@ -22,5 +22,5 @@ LoadAwarePlacementAttribute | ActivationCountBasedPlacementAttribute
 
 ## September 2014 Preview Update
 
-September 2014 Preview Update are described [here] (https://orleans.codeplex.com/wikipage?title=What%27s%20new%20in%20Orleans%3f&referringTitle=Orleans%20Documentation).
+September 2014 Preview Update is described [here] (https://orleans.codeplex.com/wikipage?title=What%27s%20new%20in%20Orleans%3f&referringTitle=Orleans%20Documentation).
 
