@@ -1,9 +1,12 @@
 ## Orleans Open Source v1.0 Update (January 2015)
 
 ## Public Type Names
-OrleansClient -> GrainClient
+OrleansClient -> GrainClient 
+
 Grain.ActivateAsync -> Grain.OnActivateAsync
+
 Grain.DeactivateAsync-> Grain.OnDeactivateAsync
+
 Orleans.Host.OrleansSiloHost -> Orleans.Runtime.Host.SiloHost 
 
 ## Namespaces
