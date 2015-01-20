@@ -4,14 +4,15 @@
 
 Old API   | New API
 ------------- | -------------
+OrleansLogger | Logger
 OrleansClient | GrainClient 
 Grain.ActivateAsync | Grain.OnActivateAsync
 Grain.DeactivateAsync | Grain.OnDeactivateAsync
 Orleans.Host.OrleansSiloHost | Orleans.Runtime.Host.SiloHost 
 
-## Namespaces
+## Other Changes
 
-[StatelessWorker] Attribute needs to be defined on grain implementation class, rather than grain interface.
+All grain placement attribute (including [StatelessWorker]) now need to be defined on grain implementation class, rather than on grain interface.
 
 
 
