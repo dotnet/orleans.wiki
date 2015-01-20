@@ -1,3 +1,20 @@
+## Orleans Open Source v1.0 Update (January 2015)
+
+## Public Type Names
+OrleansClient -> GrainClient
+Grain.ActivateAsync -> Grain.OnActivateAsync
+Grain.DeactivateAsync-> Grain.OnDeactivateAsync
+Orleans.Host.OrleansSiloHost -> Orleans.Runtime.Host.SiloHost 
+
+## Namespaces
+
+[StatelessWorker] Attribute needs to be defined on grain implementation class, rather than grain interface.
+
+
+
+
+
+
 ## September 2014 Preview Update
 
 The preview of Orleans that was released in April 2014 has undergone some changes. Most of the modifications are in the form of bug fixes, some reported by preview users (such as a bug in the Reminder implementation), and some that we found ourselves.
