@@ -12,7 +12,7 @@ Starting the installer, you should see the following welcome page:
 
 You get a chance to select the destination folder for the installation, but otherwise there are not a lot of installation options. Unless you start the installer with Administrator privileges, you will see a UAC dialog pop up, asking your permission to install.
 
-The recommended (and default) installation location for the Orleans SDK is "C:\Microsoft Codename Orleans SDK v0.9" We will refer to the actual directory where the SDK contents are located as [ORLEANS-SDK] throughout the rest of the document.
+The recommended (and default) installation location for the Orleans SDK is "C:\Microsoft Project Orleans SDK v1.0" We will refer to the actual directory where the SDK contents are located as [ORLEANS-SDK] throughout the rest of the document.
 
 ### Running the Local Orleans Development Silo 
 The Orleans SDK includes a local development silo which is pre-configured to run on localhost.
