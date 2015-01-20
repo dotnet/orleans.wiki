@@ -11,7 +11,7 @@ Grain.ActivateAsync | Grain.OnActivateAsync
 Grain.DeactivateAsync | Grain.OnDeactivateAsync
 Orleans.Host.OrleansSiloHost | Orleans.Runtime.Host.SiloHost 
 Orleans.Providers.IOrleansProvider | Orleans.Providers.IProvider
-Orleans.Runtime.ActorRuntimeException | Orleans.Runtime.RuntimeException
+Orleans.Runtime.ActorRuntimeException | Orleans.Runtime.OrleansException
 OrleansConfiguration | ClusterConfiguration
 LoadAwarePlacementAttribute | ActivationCountBasedPlacementAttribute
 
