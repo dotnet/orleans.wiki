@@ -32,7 +32,7 @@ After starting either Visual Studio 2012 or 2013, go to create a new project. Un
                 AppDomainInitializerArguments = args,
             });
 
-        Orleans.OrleansClient.Initialize("DevTestClientConfiguration.xml");
+        Orleans.GrainClient.Initialize("DevTestClientConfiguration.xml");
 
         // TODO: once the previous call returns, the silo is up and running.
         //       This is the place your custom logic, for example calling client logic
