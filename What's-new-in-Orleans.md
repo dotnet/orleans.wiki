@@ -1,7 +1,7 @@
 ## Orleans Open Source v1.0 Update (January 2015)
 Since the September 2014 Preview Update we have made a small number of public API changes, mainly related to clean up and more consistent naming. Those changes are summarized below:
 
-## Public Type Names
+## Public Type Names Changes
 
 Old API   | New API
 ------------- | -------------
@@ -17,8 +17,8 @@ LoadAwarePlacementAttribute | ActivationCountBasedPlacementAttribute
 
 ## Other Changes
 
-All grain placement attribute (including [StatelessWorker]) now need to be defined on grain implementation class, rather than on grain interface.
-
+* All grain placement attribute (including [StatelessWorker]) now need to be defined on grain implementation class, rather than on grain interface.
+* LocalPlacementAttribute was removed. There are now only StatelessWorker and PreferLocalPlacement.
 
 ## September 2014 Preview Update
 
