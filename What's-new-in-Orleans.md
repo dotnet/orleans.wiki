@@ -10,6 +10,7 @@ OrleansClient | GrainClient
 Grain.ActivateAsync | Grain.OnActivateAsync
 Grain.DeactivateAsync | Grain.OnDeactivateAsync
 Orleans.Host.OrleansSiloHost | Orleans.Runtime.Host.SiloHost 
+Orleans.Host.OrleansAzureSilo | Orleans.Runtime.Host.AzureSilo
 Orleans.Providers.IOrleansProvider | Orleans.Providers.IProvider
 Orleans.Runtime.ActorRuntimeException | Orleans.Runtime.OrleansException
 OrleansConfiguration | ClusterConfiguration
