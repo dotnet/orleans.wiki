@@ -15,4 +15,8 @@ In the system with retries (either by the runtime or by the application) the mes
 
 **If you keep retrying potentially indefinitely**, **the message will eventually arrive**, thus providing at least once messaging guarantee. Notice that “will eventually arrive” is something that the runtime needs to guarantee. It does not come for free just by itself. Orleans provides that since grains never goes into any permanent failure state and a failed grain will for sure eventually be re-activated on another silo.
 
-So to summarize: in the system without retries we guarantee at most once message delivery. In the system with infinite retries we guarantee at least once (and do NOT guarantee at most once).
+**So to summarize**: in the system without retries we guarantee at most once message delivery. In the system with infinite retries we guarantee at least once (and do NOT guarantee at most once).
+
+
+**Note**: 
+In the [Orleans technical report] (http://research.microsoft.com/pubs/210931/Orleans-MSR-TR-2014-41.pdf) we accidentally only mentioned the 2nd option with automatic retries and forgot to mention that by default with no retries, Orleans provider at most delivery.
