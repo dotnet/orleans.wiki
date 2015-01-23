@@ -1,0 +1,18 @@
+Orleans messaging delivery guarantees are **at most once**, by default.
+Optionally, if configured to do retries upon timeout, Orleans provides at-least-once deliv­ery instead.
+
+In more details:
+
+* Every message in Orleans has automatic timeout (the exact timeout can be configured). If the reply does not arrive on time the message promise is broken with timeout exception.
+
+* Orleans can be configured to do automatic retries upon timeout. By default we do NOT do automatic retries.
+
+* Application of course can also pick to do retries upon timeouts.
+
+If the Orleans system is configured not to do automatic retries (default setting) and application is not resending – **Orleans provides at most once message delivery**. A message will either be delivered once or not at all. **It will never be delivered twice.**
+
+In the system with retries (either by the runtime or by the application) the message may arrive multiple times. We do nothing currently to persistently store which messages already arrived and suppress second delivery (we believe this would be pretty costly). So in the system with retries we do NOT guarantee at most once. 
+
+**If you keep retrying potentially indefinitely**, **the message will eventually arrive**, thus it is at least once messaging guarantee. Notice that this “will eventually arrive” is something that the runtime needs to make sure. It does not come for free just by itself. Orleans provides that since grain never goes into any permanent failure state and we will for sure eventually re-active a failed grain on another silo.
+
+So to summarize: in the system without retries we guarantee at most once message delivery. In the system with infinite retries we guarantee at least once (and do NOT guarantee at most once).
