@@ -1,3 +1,3 @@
 ### [Cluster Management] (Cluster-Management)
 
-### [Messaging Guarantees] (Messaging-Guarantees)
+### [Messaging Delivery Guarantees] (Messaging-Delivery-Guarantees)
