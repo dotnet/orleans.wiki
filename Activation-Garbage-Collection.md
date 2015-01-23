@@ -7,7 +7,7 @@ The Orleans Team often uses the phrase “Activation Garbage Collection” but t
  This approach requires calculating a balance between 
 
 * Request-per-second 
-* Memory-per-grain 
+* Memory-per-grain
 * Available memory
 
  in order to set the age-out limits.
