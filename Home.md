@@ -12,5 +12,3 @@ Orleans is a framework that provides a straightforward approach to building dist
 [Original Orleans Codeplex site](https://orleans.codeplex.com) with documentation, samples and discussion forum (will be migrated here)
 
 [Microsoft Research project page](http://research.microsoft.com/en-us/projects/orleans/)
-
-GABI
