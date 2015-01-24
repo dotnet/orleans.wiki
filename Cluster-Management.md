@@ -85,12 +85,6 @@ The basic membership protocol described above was later extended to support tota
 
 In the extended version of the protocol all writes are serialized via one row. This it can potentially heart scalability, since it increases the risk of conflicts between concurrent table modifications. To partially mitigate this problem silos retry all their writes to the table by using exponential backoff. We have observed the extended protocols to work smoothly in production environment in Azure with up to 200 silos. However, we do think the protocol might have problems to scale beyond a thousand silos. In such large setups the updates to version row may be easily disabled, essentially maintaining the rest of the protocol and giving up on the total ordering property.
 
-
-### Acknowledgements:
-
-We would to acknowledge the contribution of [Alex Kogan] (https://www.linkedin.com/pub/alex-kogan/4/b52/3a2) to the design and implementation of the first version of this protocol. This work was done as part of summer internship in Microsoft Research in the Summer of 2011.
-
-
 ### Configuration:
 
 Membership protocol is configured via the Liveness element in the Globals section in OrleansConfiguration.xml
@@ -156,7 +150,9 @@ For all liveness types the common configuration variables are defined in Globals
 	Default is 20.       
 	
 	
-	
+### Acknowledgements:
+
+We would to acknowledge the contribution of [Alex Kogan] (https://www.linkedin.com/pub/alex-kogan/4/b52/3a2) to the design and implementation of the first version of this protocol. This work was done as part of summer internship in Microsoft Research in the Summer of 2011.
 
 
 
