@@ -13,12 +13,13 @@ We categorize them in 3 categories:
   * Try Azure SDK plug-in as suggested [here](http://richorama.github.io/2015/01/13/thoughts-on-deploying-orleans/) by @richorama.
 
 2. **Migrate system storage from Azure SDK 1.7 version to 2.5.** [Medium]
-  * We had a change for the APIs prepared but  the bigger challenge was the change in errors being returned and their semantics
+  * We had a change for the APIs prepared but the bigger challenge was the change in errors being returned and their semantics. Need to make sure all errors are handled correctly, in all cases.
 
-3.	**Add support for Bond/Avro/other serialization** [Medium/Large]
-  * So that it could be used as an option in addition to the built-in Orleans-generated serializers
-  * Probably add a message header to indicate serializer used
+3.	**Add support for [Bond](https://github.com/Microsoft/bond)/Avro/other serialization** [Medium/Large]
+  * One way to support Bond is to allow to use it as an option in addition to the built-in Orleans-generated serializers. That way a legacy code that already uses Bond could work with Orleans.
+  * The solution will probably need to add a message header to indicate serializer used
   * Will be less automatic than the built-in option but compatible with non-.NET clients
+  * Explore other ways to use Bond.
 
 4.	**Refactor code generation to use Roslyn instead of CodeDOM** [Medium/Large]
 
