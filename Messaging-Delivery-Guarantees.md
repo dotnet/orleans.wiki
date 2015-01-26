@@ -19,4 +19,4 @@ In the system with retries (either by the runtime or by the application) the mes
 
 
 **Note**: 
-In the [Orleans technical report] (http://research.microsoft.com/pubs/210931/Orleans-MSR-TR-2014-41.pdf) we accidentally only mentioned the 2nd option with automatic retries and forgot to mention that by default with no retries, Orleans provider at most once delivery.
+In the [Orleans technical report] (http://research.microsoft.com/pubs/210931/Orleans-MSR-TR-2014-41.pdf) we accidentally only mentioned the 2nd option with automatic retries and forgot to mention that by default with no retries, Orleans provides at most once delivery.
