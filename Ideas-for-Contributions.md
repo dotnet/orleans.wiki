@@ -31,4 +31,4 @@ We roughly put them into 3 size categories based on our gut feel, which may be w
 
 8. **Make system storage fully pluggable, so that we support more than Azure Table and SQL** [Medium/Large]
 
-9 . **Proper support for F#** [Medium/Large]
+9. **Proper support for F#** [Medium/Large]
