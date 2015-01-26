@@ -26,7 +26,7 @@ We categorize them in 3 categories:
 5.	**Cluster monitoring dashboard** [Medium]
   * https://github.com/OrleansContrib/OrleansMonitor may be a good start
 
-6.	**Migrate and update samples from Codeplex** [Small/Medium]
+6.	**Migrate and update samples from [Codeplex] (https://orleans.codeplex.com/wikipage?title=Samples%20Overview&referringTitle=Documentation)** [Small/Medium]
 
 7.	**Migrate documentation from Wiki to HTML-based solution (GitHub pages)** [Small/Medium]
 
