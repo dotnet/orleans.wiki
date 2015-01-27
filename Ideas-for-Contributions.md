@@ -14,13 +14,13 @@ We roughly put them into 3 size categories based on our gut feel, which may be w
 2. **Migrate system storage from Azure SDK 1.7 version to 2.5.** [Medium]
   * We had a change for the APIs prepared but the bigger challenge was the change in errors being returned and their semantics. Need to make sure all errors are handled correctly, in all cases.
 
-3. **Add support for [Bond](https://github.com/Microsoft/bond)/Avro/other serialization** [Medium/Large]
-  * One way to support Bond is to allow to use it as an option in addition to the built-in Orleans-generated serializers, similar to custom serializers. That way code that already uses Bond could work with Orleans.
+3. **Add support for [Bond](https://github.com/Microsoft/bond)/[Avro](http://avro.apache.org/)/other serialization** [Medium/Large]
+  * One way to support Bond is to allow to use it optionally in addition to the built-in Orleans-generated serializers, similar to custom serializers. That way code that already uses Bond could work with Orleans.
   * The solution will probably need to add a message header to indicate serializer used
   * Will be less automatic than the built-in option but compatible with non-.NET clients
   * Explore other ways to use Bond.
 
-4. **Refactor code generation to use Roslyn instead of CodeDOM** [Medium/Large]
+4. **Refactor code generation to use [Roslyn] (https://github.com/dotnet/roslyn) instead of CodeDOM** [Medium/Large]
 
 5. **Cluster monitoring dashboard** [Medium]
   * https://github.com/OrleansContrib/OrleansMonitor may be a good start
