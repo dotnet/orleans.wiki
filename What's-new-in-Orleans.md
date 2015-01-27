@@ -21,6 +21,7 @@ LoadAwarePlacementAttribute | ActivationCountBasedPlacementAttribute
 
 * All grain placement attribute (including [StatelessWorker]) now need to be defined on grain implementation class, rather than on grain interface.
 * LocalPlacementAttribute was removed. There are now only StatelessWorker and PreferLocalPlacement.
+* Support for Reactive programming with Async RX. 
 
 ## September 2014 Preview Update
 
