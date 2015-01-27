@@ -1,9 +1,9 @@
 These are some of the ideas for contributing to Orleans. Just an initial list for consideration, meant to be a live document. If you are interested in any of these or one that is not listed, create an issue to discuss it.
 
 We roughly put them into 3 size categories based on our gut feel, which may be wrong: 
-* Small - hours of work
-* Medium - couple of days of work
-* Large - big projects, multiple days up to weeks of work
+ * Small - hours of work
+ * Medium - couple of days of work
+ * Large - big projects, multiple days up to weeks of work
 
 1. **Project template/wizard for Azure deployment** [Medium/Large]
   * Worker role for silos (in our experience it is better to star a silo as a standalone process and wait on the process handle in the worker roles code)
