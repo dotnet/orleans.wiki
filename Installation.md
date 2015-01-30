@@ -1,6 +1,6 @@
 ### Installing the Orleans SDK
 
-The Orleans SDK is available as a single .msi file that installs the Orleans libraries, VSIX extension, and related collateral. You can get the installer from the [Orleans Codeplex site](http://aka.ms/orleans).
+The Orleans SDK is available as a single .msi file that installs the Orleans libraries, VSIX extension, and related collateral. You can get the installer from the [Orleans Codeplex site](http://orleans.codeplex.com/releases).
 
 Make sure to read this entire page, as there are some important caveats that may require manual intervention on your part. This is a preview, and the experience has some rough edges, still.
 
