@@ -34,3 +34,5 @@ We roughly put them into 3 size categories based on our gut feel, which may be w
 9. **Proper support for F#** [Medium/Large]
 
 10. **Support for dependency injection** [Medium]
+
+11. **Orleans backplane for SignalR** [Medium]
