@@ -1,6 +1,6 @@
 ## **By Orleans team**
 
-[Orleans Architecture: Principles and Approach I](Orleans-Architecture-Principles-and-Approach-I)
+[Orleans Architecture: Principles and Approach I](Orleans-Architecture%3A-Principles-and-Approach-I)
 
 [Episode 142: Microsoft Research project Orleans simplify development of scalable cloud services](http://channel9.msdn.com/Shows/Cloud+Cover/Episode-142-Microsoft-Research-project-Orleans-simplify-development-of-scalable-cloud-services)
 
