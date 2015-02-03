@@ -4,11 +4,11 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 ### The Protocol:
 
-1. Upon startup every silo writes itself into a well-known (passed via config) table in [Azure Table Storage] (http://azure.microsoft.com/en-us/documentation/articles/storage-dotnet-how-to-use-tables/). We use Azure deployment id as partition key and silo identity (ip:port:epoch) as a row key (epoch is just time in ticks when this silo started). Thus ip:port:epoch is guaranteed to be unique in a given Orleans deployment.
+1. Upon startup every silo writes itself into a well-known table (passed via config) in [Azure Table Storage] (http://azure.microsoft.com/en-us/documentation/articles/storage-dotnet-how-to-use-tables/). We use the Azure deployment id as partition key and the silo identity (ip:port:epoch) as row key (epoch is just time in ticks when this silo started). Thus ip:port:epoch is guaranteed to be unique in a given Orleans deployment.
 
-2. Silos monitor each other directly, via application pings (“are you alive" heartbeats). Pings are sent as direct messages from silo to silo, over the same TCP sockets that silos communicate. That way pings fully correlate with actual networking problems and server health. Every silo pings X other silos. A silo picks whom to ping by calculating consistent hashes on other silos identity, forming a virtual ring of all identities and picking X successor silos on the ring (this is a well-known distributed technique called [consistent hashing] (http://en.wikipedia.org/wiki/Consistent_hashing) and is widely used in many distributed hash tables, like [Chord DHT] (http://en.wikipedia.org/wiki/Chord_(peer-to-peer)) ).
+2. Silos monitor each other directly, via application pings (“are you alive" heartbeats). Pings are sent as direct messages from silo to silo, over the same TCP sockets that silos communicate. That way, pings fully correlate with actual networking problems and server health. Every silo pings X other silos. A silo picks whom to ping by calculating consistent hashes on other silos' identity, forming a virtual ring of all identities and picking X successor silos on the ring (this is a well-known distributed technique called [consistent hashing] (http://en.wikipedia.org/wiki/Consistent_hashing) and is widely used in many distributed hash tables, like [Chord DHT] (http://en.wikipedia.org/wiki/Chord_(peer-to-peer)) ).
 
-3. If a silo S does not get Y ping replies from a monitored servers P, it start suspecting it by writing its timestamped suspicion into P’s row in the Azure table.
+3. If a silo S does not get Y ping replies from a monitored servers P, it suspects it by writing its timestamped suspicion into P’s row in the Azure table.
 
 4. If P has more than Z suspicions within K seconds, then S writes that P is dead into P’s row, and broadcasts a request for all silos to re-read the membership table (which they’ll do anyway periodically).
 
@@ -16,25 +16,25 @@ We describe the internal implementation of the Orleans's membership protocol bel
 
 	* Suspicion is written to the Azure table, in a special column in the row corresponding to P. When S suspects P it writes: “at time TTT S suspected P”.
 
-	* One suspicion is not enough to declare P as dead. You need Z suspicions from different silos in a configurable time windows (let’s say 3 minutes) to declare P as dead. The suspicion is written using optimistic concurrency control based on [Azure Table ETags] (http://msdn.microsoft.com/en-us/library/azure/dd179427.aspx).
+	* One suspicion is not enough to declare P as dead. You need Z suspicions from different silos in a configurable time window T, typically 3 minutes, to declare P as dead. The suspicion is written using optimistic concurrency control based on [Azure Table ETags] (http://msdn.microsoft.com/en-us/library/azure/dd179427.aspx).
 
         * The suspecting silo S reads the row of P.
 
-        * If S is the last suspector (there have already been Z-1 suspectors, as written in the suspicion column), S decides to declare P as Dead. In such a case S adds itself to list of suspectors and also writes in the Status column for P – Dead. 
+        * If S is the last suspector (there have already been Z-1 suspectors within time period T, as written in the suspicion column), S decides to declare P as Dead. In this case, S adds itself to list of suspectors and also writes in P's Status column that P is Dead. 
 
-        * Otherwise (S is not the last suspector), S just adds itself to the suspectors column. 
+        * Otherwise, if S is not the last suspector, S just adds itself to the suspectors column. 
 
-	* In either case the write back uses the etag that was read, so the updates to this row are serialized. In case write has failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead).
+	* In either case the write back uses the etag that was read, so the updates to this row are serialized. In case the write has failed due to etag mismatch, S retries (read again, and try to write, unless P was already marked dead).
 
-	* At a high level this sequence of “read, local modify, write back” is a transaction. However, we are not using storage transactions to do that. “Transaction” code executes locally on a server and we uses concurrency control with etags to ensure isolation and atomicity.
+	* At a high level this sequence of “read, local modify, write back” is a transaction. However, we are not using storage transactions to do that. “Transaction” code executes locally on a server and we use optimistic concurrency control with etags to ensure isolation and atomicity.
 
-6. In addition, every silo periodically reads the whole table. That way silos learn about new silos joining and about other silos being declared dead.
+6. Every silo periodically reads the entire membership table for its deployment. That way silos learn about new silos joining and about other silos being declared dead.
 
-7. **Configuration**: we provide a default configuration, which was hand tuned during our production usage in Azure. Typically it would be: every silo is monitored by 3 other silos, 2 suspicions are enough to declare a silo dead, suspicions only from last 3 minutes (otherwise they are outdated). Pings are send every 10 seconds and you needs to miss 3 pings to suspect a silo.
+7. **Configuration**: we provide a default configuration, which was hand tuned during our production usage in Azure. Currently the default is: every silo is monitored by 3 other silos, 2 suspicions are enough to declare a silo dead, suspicions only from last 3 minutes (otherwise they are outdated). Pings are send every 10 seconds and you needs to miss 3 pings to suspect a silo.
 
 8. **Enforcing Perfect Failure detection** – it is theoretically possible that a silo will be declared dead if it lost communication with other silos, while the silo process itself is still running. To solve this problem once the silo is declared dead in the table it is considered dead by everyone, even if it is in fact not dead (just partitioned temporarily or heartbeat messages got lost). Everyone stops communicating with it and once it learns that it is dead (by reading its own new status from the table) it commits suicide. Azure infrastructure will restart it as a new process with new epoch number.
 
-9. **Optimization  to reduce the frequency of periodical table reads and speed up all silos learning about new joining silos and dead silos**. Every time any silo writes anything successfully to the table (suspicion, new join, …) it also broadcasts to all other silos – “go and reread the table now”. The silo does NOT tell others what it wrote in the table (since this information could already be outdated/wrong), it just tells them to re-read the table. That way we learn very quickly about membership changes without the need to wait for the full periodic read cycle (we still need the periodic read, since the “re-read the table” message could get lost).
+9. **Optimization  to reduce the frequency of periodical table reads and speed up all silos learning about new joining silos and dead silos**. Every time any silo writes anything successfully to the table (suspicion, new join, …) it also broadcasts to all other silos – “go and reread the table now”. The silo does NOT tell others what it wrote in the table (since this information could already be outdated/wrong), it just tells them to re-read the table. That way we learn very quickly about membership changes without the need to wait for the full periodic read cycle. We still need the periodic read, in case the “re-read the table” message gets lost.
 
 ### Properties of the membership protocol:
 
