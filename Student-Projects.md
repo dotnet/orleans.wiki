@@ -23,8 +23,8 @@ We suggest 2 types of projects for students:
 
 1. Internet Of Things applications. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by Orleans grain. Users can connect via web browser to the grain that represents their device and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Azure, Orleans, WebApi or ASP.NET, signalR for streaming commands back from the cloud to the device, writing sensor/devoice/phone app.
 
-2. Tweeter-like/Large scalable chat service in the cloud based on Orleans.
+2. Twitter-like large scalable chat service in the cloud based on Orleans.
 
-3. "Faceboook-like" social app on Orleans.
+3. Faceboook-like social app on Orleans.
 
 
