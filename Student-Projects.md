@@ -7,21 +7,20 @@ We suggest 2 types of projects for students:
 
 ### Research projects:
 
-1. **Programming model for client devices**
-
-2. **Queries over grain/actor classes, secondary indices**
-
-3. **Declarative dataflow language over streams**
-
-4. **Distributed system benchmark**
-
-5. **Storage provider for Entity Framework**. This project involves enabling Orleans objects to store their state in a database and to subsequently query it. This might includes adding support for Orleans object persistence on SQL Azure Database using Entity Framework (EF), Microsoft's open-source object-relational mapper for .NET, and exposing that data via LINQ queries. The implementation can be evaluated and tuned using standard database benchmarks and/or custom Orleans' applications. 
-
-6. **Auto-generated frontends for Orleans-based cloud services**. This project seamlessly extends the Orleans actor model into the HTTP world. The ramp-up part of the project may include dynamically generating HTTP endpoints for actors based on the their .NET interfaces and metadata. The main part involves automatically generating frontends to support web sockets and bi-directional streaming of data, which requires complex code generation with optimizations for high performance. It also requires attention to fault tolerance, to maintain high availability of streaming sessions across server reboots and client reconnects and migration -- a significant research challenge. 
-
-7. **Auto-scale.** In this project the students may start by exploring the existing auto-scaling mechanisms for controlling resource allocation in Windows Azure ([Autoscaling Application Block] (http://azure.microsoft.com/en-us/documentation/articles/cloud-services-dotnet-autoscaling-application-block/)).
+1. **Auto-scale.** In this project the students may start by exploring the existing auto-scaling mechanisms for controlling resource allocation in Windows Azure ([Autoscaling Application Block] (http://azure.microsoft.com/en-us/documentation/articles/cloud-services-dotnet-autoscaling-application-block/)).
 The next step involves explore the various statistics and resource consumption metrics collected by Orleans, and using them as an input for Azure Autoscaling. An advanced step of this project may involve improving the internal Orleans mechanisms for reacting to elasticity changes, for example by implementing live actor migration to reduce the time taken to utilize new resources. 
 
+2. **Auto-generated frontends for Orleans-based cloud services**. This project seamlessly extends the Orleans actor model into the HTTP world. The ramp-up part of the project may include dynamically generating HTTP endpoints for actors based on the their .NET interfaces and metadata. The main part involves automatically generating frontends to support web sockets and bi-directional streaming of data, which requires complex code generation with optimizations for high performance. It also requires attention to fault tolerance, to maintain high availability of streaming sessions across server reboots and client reconnects and migration -- a significant research challenge. 
+
+3. **Storage provider for Entity Framework**. This project involves enabling Orleans objects to store their state in a database and to subsequently query it. This might includes adding support for Orleans object persistence on SQL Azure Database using Entity Framework (EF), Microsoft's open-source object-relational mapper for .NET, and exposing that data via LINQ queries. The implementation can be evaluated and tuned using standard database benchmarks and/or custom Orleans' applications. 
+
+4. **Programming model for client devices**
+
+5. **Queries over grain/actor classes, secondary indices**
+
+6. **Declarative dataflow language over streams**
+
+7. **Distributed system benchmark**
 
 ### Course projects:
 
