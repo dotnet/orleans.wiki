@@ -9,7 +9,7 @@ We suggest 2 types of projects for students:
 
 1. **Programming model for client devices**
 
-2. **Queries over grain classes, secondary indices**
+2. **Queries over grain/actor classes, secondary indices**
 
 3. **Declarative dataflow language over streams**
 
@@ -19,10 +19,13 @@ We suggest 2 types of projects for students:
 
 6. **Auto-generated frontends for Orleans-based cloud services**. This project seamlessly extends the Orleans actor model into the HTTP world. The ramp-up part of the project may include dynamically generating HTTP endpoints for actors based on the their .NET interfaces and metadata. The main part involves automatically generating frontends to support web sockets and bi-directional streaming of data, which requires complex code generation with optimizations for high performance. It also requires attention to fault tolerance, to maintain high availability of streaming sessions across server reboots and client reconnects and migration -- a significant research challenge. 
 
+7. **Auto-scale.** In this project the students may start by exploring the existing auto-scaling mechanisms for controlling resource allocation in Windows Azure ([Autoscaling Application Block] (http://azure.microsoft.com/en-us/documentation/articles/cloud-services-dotnet-autoscaling-application-block/)).
+The next step involves explore the various statistics and resource consumption metrics collected by Orleans, and using them as an input for Azure Autoscaling. An advanced step of this project may involve improving the internal Orleans mechanisms for reacting to elasticity changes, for example by implementing live actor migration to reduce the time taken to utilize new resources. 
+
 
 ### Course projects:
 
-1. **Internet Of Things applications**. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by Orleans grain. Users can connect via web browser to the grain that represents their device and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Azure, Orleans, WebApi or ASP.NET, signalR for streaming commands back from the cloud to the device, writing sensor/device/phone app.
+1. **Internet Of Things applications**. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by Orleans actor. Users can connect via web browser to the actor that represents their device and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Azure, Orleans, WebApi or ASP.NET, signalR for streaming commands back from the cloud to the device, writing sensor/device/phone app.
 
 2. **Twitter-like large scalable chat service in the cloud based on Orleans**.
 
