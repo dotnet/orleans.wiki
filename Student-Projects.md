@@ -7,7 +7,7 @@ We suggest 2 types of projects for students:
 
 ### Research projects:
 
-1. **Auto-scale.** In this project the students may start by exploring the existing auto-scaling mechanisms for controlling resource allocation in Windows Azure ([Autoscaling Application Block] (http://azure.microsoft.com/en-us/documentation/articles/cloud-services-dotnet-autoscaling-application-block/)).
+1. **Auto-scale.** In this project students can start by exploring the existing auto-scaling mechanisms for controlling resource allocation in Windows Azure ([Autoscaling Application Block] (http://azure.microsoft.com/en-us/documentation/articles/cloud-services-dotnet-autoscaling-application-block/)).
 The next step involves explore the various statistics and resource consumption metrics collected by Orleans, and using them as an input for Azure Autoscaling. An advanced step of this project may involve improving the internal Orleans mechanisms for reacting to elasticity changes, for example by implementing live actor migration to reduce the time taken to utilize new resources. 
 
 2. **Auto-generated frontends for Orleans-based cloud services**. This project seamlessly extends the Orleans actor model into the HTTP world. The ramp-up part of the project may include dynamically generating HTTP endpoints for actors based on the their .NET interfaces and metadata. The main part involves automatically generating frontends to support web sockets and bi-directional streaming of data, which requires complex code generation with optimizations for high performance. It also requires attention to fault tolerance, to maintain high availability of streaming sessions across server reboots and client reconnects and migration -- a significant research challenge. 
