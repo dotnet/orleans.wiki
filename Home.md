@@ -20,3 +20,6 @@ Orleans is a framework that provides a straightforward approach to building dist
 [Repository of community add-ons to Orleans](https://github.com/OrleansContrib)
 
 [Ideas for Contributions](Ideas-for-Contributions)
+
+[Student Projects](Student-Projects)
+
