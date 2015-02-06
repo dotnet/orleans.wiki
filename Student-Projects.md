@@ -6,11 +6,17 @@ We have 2 types of projects for students:
 
 
 ### Research projects:
+
 1. Programming model for client devices
+
 2. Queries over grain classes, secondary indices
+
 3. Declarative dataflow language over streams
+
 4. Distributed system benchmark
-5. Storage provider for Entity Framework
+
+5. Storage provider for Entity Framework. This project involves enabling Orleans objects to store their state in a database and to subsequently query it. This might includes adding support for Orleans object persistence on SQL Azure Database using Entity Framework (EF), Microsoft's open-source object-relational mapper for .NET, and exposing that data via LINQ queries. The implementation can be evaluated and tuned using standard database benchmarks and/or custom Orleans' applications. 
+
 
 
 ### Course projects:
