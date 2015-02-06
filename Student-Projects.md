@@ -17,6 +17,7 @@ We suggest 2 types of projects for students:
 
 5. **Storage provider for Entity Framework**. This project involves enabling Orleans objects to store their state in a database and to subsequently query it. This might includes adding support for Orleans object persistence on SQL Azure Database using Entity Framework (EF), Microsoft's open-source object-relational mapper for .NET, and exposing that data via LINQ queries. The implementation can be evaluated and tuned using standard database benchmarks and/or custom Orleans' applications. 
 
+6. **Auto-generated frontends for Orleans-based cloud services**. This project seamlessly extends the Orleans actor model into the HTTP world. The ramp-up part of the project may include dynamically generating HTTP endpoints for actors based on the their .NET interfaces and metadata. The main part involves automatically generating frontends to support web sockets and bi-directional streaming of data, which requires complex code generation with optimizations for high performance. It also requires attention to fault tolerance, to maintain high availability of streaming sessions across server reboots and client reconnects and migration -- a significant research challenge. 
 
 
 ### Course projects:
