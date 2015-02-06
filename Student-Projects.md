@@ -1,8 +1,8 @@
 We suggest 2 types of projects for students:
 
-1. The first type includes exploratory, open-ended, research-oriented projects with the goal of enabling new capabilities in Orleans. These projects would usually have broad scope and could fit either graduate students in MsC or PhD tracks or advanced undergraduate students at their last year of studies. The end goal of these projects would be to contribute ideas and design to Orleans. We do not necessarily expect the code produced in these projects to be directly contributed to this repository, however this would be nice.
+1. The first type includes exploratory, open-ended, **research-oriented projects** with the goal of enabling new capabilities in Orleans. These projects would usually have broad scope and could fit either graduate students in MsC or PhD tracks or advanced undergraduate students at their last year of studies. The end goal of these projects would be to contribute ideas and design to Orleans. We do not necessarily expect the code produced in these projects to be directly contributed to this repository, however this would be nice.
 
-2. The second type includes ideas for student education. These are either ideas for interesting applications that can be built on top of Orleans or some new capabilities for Orleans. Those projects are suitable to be given in advanced undergraduate or graduate courses, where students  learn about Cloud Computing and modern distributed technologies and want to gain real-life hands-on experience in building Cloud applications. We do not expect the code produced in these projects to be contributed directly to this repository.
+2. The second type includes **ideas for student education**. These are either ideas for interesting applications that can be built on top of Orleans or some new capabilities for Orleans. Those projects are suitable to be given in advanced undergraduate or graduate courses, where students  learn about Cloud Computing and modern distributed technologies and want to gain real-life hands-on experience in building Cloud applications. We do not expect the code produced in these projects to be contributed directly to this repository.
 
 
 ### Research projects:
@@ -21,10 +21,10 @@ We suggest 2 types of projects for students:
 
 ### Course projects:
 
-1. Internet Of Things applications. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by Orleans grain. Users can connect via web browser to the grain that represents their device and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Azure, Orleans, WebApi or ASP.NET, signalR for streaming commands back from the cloud to the device, writing sensor/devoice/phone app.
+1. **Internet Of Things applications**. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by Orleans grain. Users can connect via web browser to the grain that represents their device and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Azure, Orleans, WebApi or ASP.NET, signalR for streaming commands back from the cloud to the device, writing sensor/device/phone app.
 
-2. Twitter-like large scalable chat service in the cloud based on Orleans.
+2. **Twitter-like large scalable chat service in the cloud based on Orleans**.
 
-3. Faceboook-like social app on Orleans.
+3. **Faceboook-like social app on Orleans**.
 
 
