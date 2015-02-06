@@ -1,21 +1,21 @@
-We have 2 types of projects for students:
+We suggest 2 types of projects for students:
 
-1. The first type includes exploratory, open-ended, "researchery" projects with the goal of enabling new capabilities on Orleans. These would usually have broad scope and can fit either graduate students in Msc or PhD tracks or advanced undergraduate students at their last year of studies. We do not necessarily expect the code produced in those projects to be directly contributed to this repository, however this would be nice.
+1. The first type includes exploratory, open-ended, research-oriented projects with the goal of enabling new capabilities in Orleans. These projects would usually have broad scope and could fit either graduate students in MsC or PhD tracks or advanced undergraduate students at their last year of studies. The end goal of these projects would be to contribute ideas and design to Orleans. We do not necessarily expect the code produced in these projects to be directly contributed to this repository, however this would be nice.
 
-2. The second type includes ideas for student education. These are either ideas for interesting applications that can be built on top of Orleans or some new capabilities for Orleans, which we are not necessarily interested in adapting. Those projects are suitable to be given in advanced undergraduate or graduate courses, where students  learn about Cloud Computing and modern distributed technologies and want to gain real-life hands-on experience in building Cloud applications.
+2. The second type includes ideas for student education. These are either ideas for interesting applications that can be built on top of Orleans or some new capabilities for Orleans. Those projects are suitable to be given in advanced undergraduate or graduate courses, where students  learn about Cloud Computing and modern distributed technologies and want to gain real-life hands-on experience in building Cloud applications. We do not expect the code produced in these projects to be contributed directly to this repository.
 
 
 ### Research projects:
 
-1. Programming model for client devices
+1. **Programming model for client devices**
 
-2. Queries over grain classes, secondary indices
+2. **Queries over grain classes, secondary indices**
 
-3. Declarative dataflow language over streams
+3. **Declarative dataflow language over streams**
 
-4. Distributed system benchmark
+4. **Distributed system benchmark**
 
-5. Storage provider for Entity Framework. This project involves enabling Orleans objects to store their state in a database and to subsequently query it. This might includes adding support for Orleans object persistence on SQL Azure Database using Entity Framework (EF), Microsoft's open-source object-relational mapper for .NET, and exposing that data via LINQ queries. The implementation can be evaluated and tuned using standard database benchmarks and/or custom Orleans' applications. 
+5. **Storage provider for Entity Framework**. This project involves enabling Orleans objects to store their state in a database and to subsequently query it. This might includes adding support for Orleans object persistence on SQL Azure Database using Entity Framework (EF), Microsoft's open-source object-relational mapper for .NET, and exposing that data via LINQ queries. The implementation can be evaluated and tuned using standard database benchmarks and/or custom Orleans' applications. 
 
 
 
