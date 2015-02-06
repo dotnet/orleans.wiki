@@ -14,13 +14,15 @@ The next step involves explore the various statistics and resource consumption m
 
 3. **Storage provider for Entity Framework**. This project involves enabling Orleans objects to store their state in a database and to subsequently query it. This might includes adding support for Orleans object persistence on SQL Azure Database using Entity Framework (EF), Microsoft's open-source object-relational mapper for .NET, and exposing that data via LINQ queries. The implementation can be evaluated and tuned using standard database benchmarks and/or custom Orleans' applications. 
 
-4. **Programming model for client devices**
+4. **Distributed system benchmark**. Define a list of benchmarks suitable for distributed systems like Orleans. The benchmark applications may in spirit be analogous to [TPC database benchmark](http://www.tpc.org/information/benchmarks.asp) or the [UCB "Parallel Dwarfs"](https://paralleldwarfs.codeplex.com/) implemented [here](http://view.eecs.berkeley.edu/wiki/Dwarfs) and may be used to characterize the performance and scalability of distributed frameworks.
 
-5. **Queries over grain/actor classes, secondary indices**
+5. **Programming model for client devices**
 
-6. **Declarative dataflow language over streams**
+6. **Queries over grain/actor classes, secondary indices**
 
-7. **Distributed system benchmark**
+7. **Declarative dataflow language over streams**
+
+ 
 
 ### Course projects:
 
