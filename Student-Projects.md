@@ -4,7 +4,6 @@ We suggest 2 types of projects for students:
 
 2. The second type includes **ideas for student education**. These are either ideas for interesting applications that can be built on top of Orleans or some new capabilities for Orleans. Those projects are suitable to be given in advanced undergraduate or graduate courses, where students  learn about Cloud Computing and modern distributed technologies and want to gain real-life hands-on experience in building Cloud applications. We do not expect the code produced in these projects to be contributed directly to this repository.
 
-
 ### Research projects:
 
 1. **Auto-scale.** In this project students can start by exploring the existing auto-scaling mechanisms for controlling resource allocation in Windows Azure ([Autoscaling Application Block] (http://azure.microsoft.com/en-us/documentation/articles/cloud-services-dotnet-autoscaling-application-block/)).
@@ -22,7 +21,22 @@ The next step involves explore the various statistics and resource consumption m
 
 7. **Declarative dataflow language over streams**
 
- 
+### Concluded Research projects:
+
+Below are a number of examples of previous successful research projects:
+
+1. **Distributed log analysis, correlation and debugging**. This project tackled the challenge of debugging a  large-scale distributed system. This is a very challenging task due to enormous amounts of data and complex dynamic interactions between the distributed components, running on different processes and different machines. 
+The goal of this project was to analyze prior art on this topic, propose a solution, and then implement prototype tools for collecting, correlating and analyzing application error log file data across a multi-machine distributed application runtime environment. This involved exploring the problem space from a variety of perspectives, including:
+
+      a. Approaches to efficient logging, collection and analysis of failure information from various log-capture mechanisms in a distributed Orleans runtime environment.
+
+      b. Possible applications of machine learning to find log patterns that signal serious production issues, and then detecting these patterns in near real time as a production monitoring utility.
+
+      c. Ways to help individual developers perform real-time debugging of run-time issues with their applications.
+
+This project was performed successfully and result in a published paper [PAD: Performance Anomaly Detection in Multi-Server Distributed Systems] (http://research.microsoft.com/apps/pubs/?id=217109) and a proof of concept implementation of a distributed log analysis tool.
+
+
 
 ### Course projects:
 
