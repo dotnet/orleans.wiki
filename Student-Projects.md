@@ -23,9 +23,9 @@ The next step involves explore the various statistics and resource consumption m
 
 ### Concluded Research projects:
 
-Below are a number of examples of previous successful research projects:
+Below are a number of examples of previous successful research projects.
 
-1. **Distributed log analysis, correlation and debugging**. This project tackled the challenge of debugging a  large-scale distributed system. This is a very challenging task due to enormous amounts of data and complex dynamic interactions between the distributed components, running on different processes and different machines. 
+1. **Distributed log analysis, correlation and debugging**. Debugging large-scale distributed systems is a challenging task due to enormous amounts of data and complex dynamic interactions between the distributed components, running on different processes and different machines. 
 The goal of this project was to analyze prior art on this topic, propose a solution, and then implement prototype tools for collecting, correlating and analyzing application error log file data across a multi-machine distributed application runtime environment. This involved exploring the problem space from a variety of perspectives, including:
 
       a. Approaches to efficient logging, collection and analysis of failure information from various log-capture mechanisms in a distributed Orleans runtime environment.
@@ -34,7 +34,7 @@ The goal of this project was to analyze prior art on this topic, propose a solut
 
       c. Ways to help individual developers perform real-time debugging of run-time issues with their applications.
 
-This project was performed successfully and result in a published paper [PAD: Performance Anomaly Detection in Multi-Server Distributed Systems] (http://research.microsoft.com/apps/pubs/?id=217109) and a proof of concept implementation of a distributed log analysis tool.
+     This project was performed successfully and result in a published paper [PAD: Performance Anomaly Detection in Multi-Server Distributed Systems] (http://research.microsoft.com/apps/pubs/?id=217109) and a proof of concept implementation of a distributed log analysis tool.
 
 
 
