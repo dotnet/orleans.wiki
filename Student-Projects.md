@@ -21,6 +21,22 @@ The next step involves explore the various statistics and resource consumption m
 
 7. **Declarative dataflow language over streams**
 
+
+***
+
+
+### Course projects:
+
+1. **Internet Of Things applications**. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by Orleans actor. Users can connect via web browser to the actor that represents their device and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Azure, Orleans, WebApi or ASP.NET, signalR for streaming commands back from the cloud to the device, writing sensor/device/phone app.
+
+2. **Twitter-like large scalable chat service in the cloud based on Orleans**.
+
+3. **Faceboook-like social app on Orleans**.
+
+
+***
+
+
 ### Concluded Research projects:
 
 Below are a number of examples of previous successful research projects.
@@ -35,15 +51,4 @@ The goal of this project was to analyze prior art on this topic, propose a solut
       c. Ways to help individual developers perform real-time debugging of run-time issues with their applications.
 
      This project was performed successfully and result in a published paper [PAD: Performance Anomaly Detection in Multi-Server Distributed Systems] (http://research.microsoft.com/apps/pubs/?id=217109) and a proof of concept implementation of a distributed log analysis tool.
-
-
-
-### Course projects:
-
-1. **Internet Of Things applications**. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by Orleans actor. Users can connect via web browser to the actor that represents their device and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Azure, Orleans, WebApi or ASP.NET, signalR for streaming commands back from the cloud to the device, writing sensor/device/phone app.
-
-2. **Twitter-like large scalable chat service in the cloud based on Orleans**.
-
-3. **Faceboook-like social app on Orleans**.
-
 
