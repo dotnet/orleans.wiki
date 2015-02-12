@@ -21,6 +21,8 @@ The next step involves exploring various statistics and resource consumption met
 
 7. **Queries over grain/actor classes, secondary indices**. Building a distributed, scalable, and reliable grain index. This includes formally defining the query model and implementing the distributed index. The index itself can be implemented over Orleans.
 
+8. **Large scale simulations**. Orleans is a great fit for building large scale simulation. Explore usage of Orleans for different simulations, for example, protein interactions, network simulations, simulated annealing, etc. 
+
 ***
 
 
