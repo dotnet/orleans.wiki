@@ -84,5 +84,16 @@ Individual grain types may specify a collection age limit that is independent fr
     </OrleansConfiguration>
 
 
-
  Any number of GrainType elements may be specified.
+
+## Configuring Activation Garbage Collection Programmatically
+
+An activation can also configure its own activation GC, by calling the methods on the Orleans.Grain base class:
+
+       protected void DelayDeactivation(TimeSpan timeSpan)
+
+This call will delay deactivation of this activation at least for the specified time duration.
+A positive <c>timeSpan</c> value means “prevent GC of this activation for that time span”.
+A negative <c>timeSpan</c> value means “unlock, and make this activation available for GC again”.
+This call takes priority over any Activation Garbage Collection setting specified in the config.
+Please notice tat this setting only applies to this particular activation from which it has been called, it does not apply to all possible instances of grains of this type.
