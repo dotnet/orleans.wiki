@@ -15,11 +15,11 @@ The next step involves exploring various statistics and resource consumption met
 
 4. **Distributed system benchmark**. Define a list of benchmarks suitable for distributed systems like Orleans. The benchmark applications may be analogous in spirit to [TPC database benchmark](http://www.tpc.org/information/benchmarks.asp) or the [UCB "Parallel Dwarfs"](https://paralleldwarfs.codeplex.com/) implemented [here](http://view.eecs.berkeley.edu/wiki/Dwarfs) and may be used to characterize the performance and scalability of distributed frameworks.
 
-5. **Programming model for client devices**
+5. **Declarative dataflow language over streams** Defining and building a [Trident-Storm](https://storm.apache.org/documentation/Trident-tutorial.html) like declarative language over Orleans streams.
 
-6. **Queries over grain/actor classes, secondary indices**
+6. **Programming model for client devices** Extending Orleans to end devices, allowing to execute grain logic on the client and potently supporting tier splitting - dynamically deciding which parts of code execute on the device and what is offloaded to the cloud.
 
-7. **Declarative dataflow language over streams**
+7. **Queries over grain/actor classes, secondary indices**
 
 
 ***
