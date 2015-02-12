@@ -93,7 +93,9 @@ An activation can also configure its own activation GC, by calling the method on
        protected void DelayDeactivation(TimeSpan timeSpan)
 
 This call will delay deactivation of this activation for at least the specified time duration.
+
 A positive <c>timeSpan</c> value means “prevent GC of this activation for that time span”.
 A negative <c>timeSpan</c> value means “unlock, and make this activation available for GC again”.
-This call takes priority over any Activation Garbage Collection setting specified in the config.
-Please notice tat this setting only applies to this particular activation from which it has been called, it does not apply to all possible instances of grains of this type.
+
+This call takes priority over any Activation Garbage Collection settings specified in the config.
+Please notice that this setting only applies to this particular activation from which it has been called and it does not apply to all possible instances of grains of this type.
