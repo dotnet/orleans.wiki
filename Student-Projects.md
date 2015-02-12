@@ -26,11 +26,11 @@ The next step involves exploring various statistics and resource consumption met
 
 ### Course projects:
 
-1. **Internet Of Things applications**. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by an Orleans actor. Users can connect to the actor that represents their device via a web browser and check its status or control it. The project will involve mastering a number of modern cloud technologies, including Windows Azure, Orleans, [WebApi or ASP.NET] (http://www.asp.net/web-api), [SignalR] (http://signalr.net/) for streaming commands back from the cloud to the device, writing sensor/device/phone app.
+1. **Internet Of Things applications**. For example: sensors/devices reporting to the cloud, each device is represented in the cloud by an Orleans actor. Users can connect to the actor that represents their device via a web browser and check its status or control it. The project will involve mastering a number of modern cloud technologies, including [Windows Azure] (http://azure.microsoft.com/), Orleans, [WebApi or ASP.NET] (http://www.asp.net/web-api), [SignalR] (http://signalr.net/) for streaming commands back from the cloud to the device, writing sensor/device/phone app.
 
 2. **Twitter-like large scalable chat service in the cloud based on Orleans**.
 
-3. **Faceboook-like social app on Orleans**.
+3. **Faceboook-like social app based on Orleans**.
 
 
 ***
