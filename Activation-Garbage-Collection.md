@@ -88,11 +88,11 @@ Individual grain types may specify a collection age limit that is independent fr
 
 ## Configuring Activation Garbage Collection Programmatically
 
-An activation can also configure its own activation GC, by calling the methods on the Orleans.Grain base class:
+An activation can also configure its own activation GC, by calling the method on the Orleans.Grain base class:
 
        protected void DelayDeactivation(TimeSpan timeSpan)
 
-This call will delay deactivation of this activation at least for the specified time duration.
+This call will delay deactivation of this activation for at least the specified time duration.
 A positive <c>timeSpan</c> value means “prevent GC of this activation for that time span”.
 A negative <c>timeSpan</c> value means “unlock, and make this activation available for GC again”.
 This call takes priority over any Activation Garbage Collection setting specified in the config.
