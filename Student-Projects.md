@@ -36,6 +36,9 @@ The next step involves exploring various statistics and resource consumption met
 
 4. **Simple storage provider**. Add a storage provider for a storage system, such as a key-value store or database system. A simple one could use the [Orleans serializer](https://github.com/dotnet/orleans/tree/master/src/Orleans/Serialization), as in the existing [Azure Table storage provider] (https://github.com/dotnet/orleans/blob/master/src/OrleansProviders/Storage/AzureTableStorage.cs). A more sophisticated one would map state variables of an Orleans class to fine-grained structures of the storage system. A complex one is the Entity Framework storage provider mentioned above under _Research Projects_. Compare the performance of different storage providers for different types and sizes of actor state.
 
+5. **Comparison with other distributed application frameworks**.Take a sample application written for another application framework, such as [Google App Engine](https://cloud.google.com/appengine/docs) or [Akka](http://akka.io/), and translate it into Orleans. Summarize the relative strengths and weaknesses of each framework by comparing the apps.
+
+
 
 
 ***
