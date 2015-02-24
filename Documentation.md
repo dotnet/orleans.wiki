@@ -16,6 +16,8 @@ This section will introduce the basic concepts of the Orleans programming model 
 
  Complementing the "Getting Started" guide, this section will take you through a series of samples and hands-on tutorials that teach you the core concepts, as well as some advanced ones through hands-on experience.
 
+### [Orleans Streams] (Orleans-Streams)
+
 ### [Advanced Concepts] (Advanced-Concepts)
 
  There are a number of advanced development and deployment concepts that many Orleans developers do not need to know anything about. If you have already familiarized yourself with the basics, this section will allow you to go further into depth.
