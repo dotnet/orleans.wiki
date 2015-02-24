@@ -1,2 +1,2 @@
-Starting from version v.1.0.0 Orleans supports streaming extensions to the regular Orleans programing model. 
+In version v.1.0.0 Orleans added a support for streaming extensions to its the regular programing model. 
 
