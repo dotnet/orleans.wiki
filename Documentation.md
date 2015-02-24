@@ -18,6 +18,8 @@ This section will introduce the basic concepts of the Orleans programming model 
 
 ### [Orleans Streams] (Orleans-Streams)
 
+This section describes the reactive programming with Orleans streams and the extensibility model for implementing new stream types.
+
 ### [Advanced Concepts] (Advanced-Concepts)
 
  There are a number of advanced development and deployment concepts that many Orleans developers do not need to know anything about. If you have already familiarized yourself with the basics, this section will allow you to go further into depth.
