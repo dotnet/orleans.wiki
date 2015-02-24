@@ -2,6 +2,14 @@ In version v.1.0.0 Orleans added a support for streaming extensions to its the r
 
 Following on the philosophy of [Orleans virtual actors] (https://github.com/dotnet/orleans/wiki/Grains), Orleans streams are also virtual. That is, the stream always exists, it does not have to be explicitly created or destroyed, and it can never fail. Stream are identified by stream ids, which are just logical names for streams. 
 
-Applications interact with streams via familiar RX extensions, very similar in spirit to [.NET RX extensions](https://msdn.microsoft.com/en-us/data/gg577609.aspx). The main difference is that Orleans stream extension are asynchronous. We had to make them asynchronous to allow distributed stream that span machine boundaries. Stream consumer can subscribe to a stream by using [Orleans.Streams.IAsyncObservable<T>](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObservable.cs). Stream producers can produce to a stream by using [Orleans.Streams.IAsyncObserver<T>](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObserver.cs)
+## Programming APIs
+
+Applications interact with streams via familiar RX extensions, very similar in spirit to [.NET RX extensions](https://msdn.microsoft.com/en-us/data/gg577609.aspx). The main difference is that Orleans stream extensions are asynchronous. We had to make them asynchronous to allow **distributed streams** that span machine boundaries. Stream consumer can subscribe to a stream by using [Orleans.Streams.IAsyncObservable<T>](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObservable.cs). Stream producers can produce to a stream by using [Orleans.Streams.IAsyncObserver<T>](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObserver.cs)
 
 The Orleans streaming runtime manages all the lifecycle of streams.
+
+
+## Stream Providers
+
+
+## Persistent Streams over Queues
