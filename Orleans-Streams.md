@@ -23,6 +23,7 @@ In order to subscribe to the stream application can call `stream.SubscribeAsync(
 
 Orleans stream are **reliable** and all their lifecycle is managed transparently by the Orleans streaming runtime. Specifically, Orleans uses a runtime components called **Streaming Pub Sub** which servers as a rendezvous for stream consumers and stream producers. The Pub Sub tracks all stream subscriptions, persist them and matches stream consumers with stream producers. In addition to Pub Sub, Orleans streaming runtime delivers events from producers to consumers, manages all the runtime resources allocated for actively used streams, and transparently garbage collets runtime resources from unused streams.
 
+Orleans streams work uniformly across grains and Orleans clients. That is, exactly the same APIs can be used inside a grain and in Orleans client to both produce and consume events. This greatly simplifies the application logic, making special client-side APIs, such as Grain Observers, redundant.
 
 
 **TBD - this wiki is not final, we are in the process of writing more documentation for streams.**
