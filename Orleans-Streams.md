@@ -11,9 +11,10 @@ Application starts by using a stream provider to get a handle to stream (I will 
      IStreamProvider streamProvider = base.GetStreamProvider("SimpleStreamProvider"); 
      IAsyncStream<int> stream = streamProvider.GetStream<int>(Guid, "MyStreamNamespace"); 
 
-[IAsyncStream<T>](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncStream.cs) is a logical strongly type handle to the virtual stream. It is similar in spirit to Grain Reference. Both calls to GetStreamProvider and GetStream are purely local calls. 
+[`IAsyncStream<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncStream.cs) is a logical strongly type handle to the virtual stream. It is similar in spirit to Grain Reference. Both calls to `GetStreamProvider` and `GetStream` are purely local calls. 
 
-
+Application can now use the `stream` to either produce new events into the stream or subscribe to consume events.
+`IAsyncStream<T>` implements both [`IAsyncObservable<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObservable.cs) and [`IAsyncBatchObserver<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObserver.cs)
 
 The Orleans streaming runtime manages all the lifecycle of streams.
 
