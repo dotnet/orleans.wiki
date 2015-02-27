@@ -1,6 +1,6 @@
 In version v.1.0.0 Orleans added support for streaming extensions to its the regular programing model. Streaming extensions provide a set of abstractions and APIs that make thinking about and working with stream processing much simpler and more robust. Streaming extensions allow to write reactive applications that react to a sequence of events in a structured way.
 
-Following with the philosophy of [Orleans virtual actors] (https://github.com/dotnet/orleans/wiki/Grains), Orleans streams are also virtual. That is, the stream always exists, it does not have to be explicitly created or destroyed, and it can never fail. Stream are identified by stream ids, which are just logical names for streams. 
+Following with the philosophy of [Orleans virtual actors] (https://github.com/dotnet/orleans/wiki/Grains), Orleans streams are also virtual. That is, the stream always exists, it does not have to be explicitly created or destroyed, and it can never fail. Stream are identified by stream ids, which are just logical names for streams comprised from Guids and strings. 
 
 ## Programming APIs
 
