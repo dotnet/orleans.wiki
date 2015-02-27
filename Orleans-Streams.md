@@ -16,12 +16,13 @@ Application starts by using a stream provider to get a handle to stream (I will 
 `IAsyncStream<T>` implements both [`Orleans.Streams.IAsyncObservable<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObservable.cs) and [`Orleans.Streams.IAsyncBatchObserver<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObserver.cs)
 That way application can now use the stream to either produce new events into the stream by using `Orleans.Streams.IAsyncObserver<T>` or subscribe to a stream by using `Orleans.Streams.IAsyncObservable<T>`in order to consume events.
 
-In order to produce events into the stream application can just call `stream.OnNextAsync(int)`
+In order to produce events into the stream application can just call `stream.OnNextAsync`.
+
 In order to subscribe to the stream application can call `stream.SubscribeAsync(onNextAsync, onErrorAsync, onCompletedAsync)`. The arguments to `SubscribeAsync` can either be an object that implements the `IAsyncObserver` interface or just any combination of the lambda functions to process incoming events. `SubscribeAsync` returns a [`StreamSubscriptionHandle<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/StreamSubscriptionHandle.cs) which is an opaque handle that can be used to unsubscribe from the stream (similar in spirit to an asynchronous version of IDisposable).
 
 
+Orleans stream are **reliable** and all their lifecycle is managed transparently by the Orleans streaming runtime. Specifically, Orleans uses a runtime components called **Streaming Pub Sub** which servers as a rendezvous for stream consumers and stream producers. The Pub Sub tracks all stream subscriptions, persist them and matches stream consumers with stream producers. In addition to Pub Sub, Orleans streaming runtime delivers events from producers to consumers, manages all the runtime resources allocated for actively used streams, and transparently garbage collets runtime resources from unused streams.
 
-The Orleans streaming runtime manages all the lifecycle of streams.
 
 
 **TBD - this wiki is not final, we are in the process of writing more documentation for streams.**
