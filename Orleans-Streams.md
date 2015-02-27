@@ -26,14 +26,14 @@ Orleans streams are **reliable** and all their lifecycle is managed transparentl
 Orleans streams work uniformly across grains and Orleans clients. That is, exactly the same APIs can be used inside a grain and in Orleans client to both produce and consume events. This greatly simplifies the application logic, making special client-side APIs, such as Grain Observers, redundant.
 
 
-**TBD - this wiki is not final, we are in the process of writing more documentation for streams.**
-***
-
-
 ## Stream Providers
 
-Stream can come in different shapes and forms. Some streams may deliver events over direct TCP links, while others over queues. Different stream types may use different batching strategies, different caching algorithms, or different back pressure procedures. We did not want to constrain streaming applications to only a small subset of those behavioral choices. Instead, **Stream Providers* *are extensibility points to the Orleans Streaming Runtime and allow implementing any type of streams. This extensibility point is similar in spirit to [Orleans Storage Providers] (https://github.com/dotnet/orleans/wiki/Custom%20Storage%20Providers). Anyone can implement his own Stream Provider. At this point Orleans ships with 2 default stream providers: [Simple Message Stream Provider] (https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/SimpleMessageStream/SimpleMessageStreamProvider.cs) and [Azure Queue Stream Provider]().
+Stream can come in different shapes and forms. Some streams may deliver events over direct TCP links, while others over queues. Different stream types may use different batching strategies, different caching algorithms, or different back pressure procedures. We did not want to constrain streaming applications to only a small subset of those behavioral choices. Instead, **Stream Providers** are extensibility points to the Orleans Streaming Runtime and allow implementing any type of streams. This extensibility point is similar in spirit to [Orleans Storage Providers] (https://github.com/dotnet/orleans/wiki/Custom%20Storage%20Providers). Anyone can implement his own Stream Provider. At this point Orleans ships with 2 default stream providers: [Simple Message Stream Provider] (https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/SimpleMessageStream/SimpleMessageStreamProvider.cs) and [Azure Queue Stream Provider]().
 
 Simple Message Stream Provider, also known as SMS provider is, as its name suggests, a simple stream provider that delivers events over TCP sockets, basically re-using the regular Orleans grain messaging. Since events in SMS are delivered over unreliable TCP links, SMS does NOT guarantee reliable events delivery. Events can get lost.  Please notice that even with SMS, the stream themselves are still fully reliable. That is, the subscribes to producers matching, performed by the Pub Sub, is still reliable. Only individual message delivery is unreliable.
 
 ## Persistent Streams over Queues
+
+
+**TBD - this wiki is not final, we are in the process of writing more documentation for streams.**
+***
