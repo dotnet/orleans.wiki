@@ -37,6 +37,8 @@ Streams can come in different shapes and forms. Some streams may deliver events 
 
 ## Persistent Streams over Queues
 
+We believe that a lot of stream providers that deliver events via durable queues exhibit very similar behavior and are subject to a similar implementation. Therefore, we wanted to allow plugging different queues without the need to write a completely new stream provider. This is a achieved by having a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/OrleansRuntime/Streams/PersistentStream/PersistentStreamProvider.cs). 
+
 
 **TBD - this wiki is not final, we are in the process of writing more documentation for streams.**
 ***
