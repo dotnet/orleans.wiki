@@ -35,9 +35,9 @@ Streams can come in different shapes and forms. Some streams may deliver events 
 **Azure Queue Stream Provider** delivers events over Azure Queues. On the producer side AQ stream provider enqueues events directly into Azure Queue. On the consumers side AQ stream provider manages a set of **pulling agents** that pull events from a set of Azure Queues and deliver them to the application code that consumes them. One can think about the pulling agents as a distributed "micro-service" - partitioned, highly available, and elastic distributed component. The pulling agents run inside the same silos that host application grains. There is no need to run a separate set of Azure worker roles just to pull from the queues. The existence of the pulling agents, their management, balancing the queues between them, handoff of queues from a failed agent to another agent, all those aspects are fully managed by the Orleans streaming runtime and are transparent to the application code that uses streams.
 
 
-## Persistent Streams over Queues and Queue Adapters 
+## Queue Adapters 
 
-Stream providers that deliver events over durable queues exhibit similar behavior and are subject to a similar implementation. Therefore, we provide a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/OrleansRuntime/Streams/PersistentStream/PersistentStreamProvider.cs) that allows to plug-in different queues without the need to write a completely new stream provider. 
+Stream providers that deliver events over durable queues exhibit similar behavior and are subject to a similar implementation. Therefore, we provide a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/OrleansRuntime/Streams/PersistentStream/PersistentStreamProvider.cs) that allows to plug-in different queues without the need to write a completely new stream provider. `PersistentStreamProvider` is passed an [`IQueueAdapter`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentAdapter/IQueueAdapter.cs) which 
 
 
 
