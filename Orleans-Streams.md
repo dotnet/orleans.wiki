@@ -44,4 +44,4 @@ Stream providers that deliver events over durable queues exhibit similar behavio
 
 ## API Completeness
 
-We believe that the application layer streaming APIs themselves (`IAsyncStream<T>`, `IAsyncObservable<T>`, and `IAsyncObserver<T>`) are pretty stable and will not be subject to significant changes in the future. On the other hand, the Queue Adapters APIs are preliminary. We are currently in the process of revisiting and simplifying them. The end goal is to provide a simple way to implement simple persistent stream adapters while also allowing more complicated providers, that use sophisticated caching, back-pressure, and more.
+As opposite to the application layer streaming APIs themselves (`IAsyncStream<T>`, `IAsyncObservable<T>`, and `IAsyncObserver<T>`) that are pretty stable, the current Queue Adapters APIs are preliminary. We are currently in the process of revisiting and simplifying them. The end goal is to provide a simple way to implement simple persistent stream adapters while also allowing more complicated providers, that use sophisticated caching, back-pressure, and more.
