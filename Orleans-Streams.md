@@ -42,5 +42,7 @@ Stream providers that deliver events over durable queues exhibit similar behavio
 
 ***
 
-We believe that the application streaming API themselves (`IAsyncStream<T>`, IAsyncObservable<T>`, and `Orleans.Streams.IAsyncObserver<T>`) are pretty stable and are not subject to change. On the other hand,
+## API Completeness
+
+We believe that the application streaming API themselves (`IAsyncStream<T>`, `IAsyncObservable<T>`, and `IAsyncObserver<T>`) are pretty stable and are not subject to change. On the other hand,
 the Queue Adapters APIs are preliminary and are quite cumbersome. We are currently in the process of revisiting and simplifying them. The end goal is to provide a simple way to implement simple persistent stream adapters while also allowing more complicated providers, that use sophisticated caching, back-pressure, and more.
