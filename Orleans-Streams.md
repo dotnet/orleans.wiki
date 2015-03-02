@@ -37,7 +37,7 @@ Streams can come in different shapes and forms. Some streams may deliver events 
 
 ## Queue Adapters 
 
-Stream providers that deliver events over durable queues exhibit similar behavior and are subject to a similar implementation. Therefore, we provide a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/OrleansRuntime/Streams/PersistentStream/PersistentStreamProvider.cs) that allows to plug-in different queues without the need to write a completely new stream provider. `PersistentStreamProvider` is passed an [`IQueueAdapter`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentAdapter/IQueueAdapter.cs) which 
+Stream providers that deliver events over durable queues exhibit similar behavior and are subject to a similar implementation. Therefore, we provide a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/OrleansRuntime/Streams/PersistentStream/PersistentStreamProvider.cs) that allows to plug-in different queues without the need to write a completely new stream provider. `PersistentStreamProvider` is parameterized with an [`IQueueAdapter`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentAdapter/IQueueAdapter.cs) which essentially abstracts the specific queue and provide the means to enqueue and dequeue events. All the rest is handled by the  logic inside the `PersistentStreamProvider`.
 
 
 
