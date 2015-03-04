@@ -37,19 +37,21 @@ Streams can come in different shapes and forms. Some streams may deliver events 
 
 **Azure Queue Stream Provider** delivers events over Azure Queues. On the producer side AQ stream provider enqueues events directly into Azure Queue. On the consumers side AQ stream provider manages a set of **pulling agents** that pull events from a set of Azure Queues and deliver them to the application code that consumes them. One can think about the pulling agents as a distributed "micro-service" - partitioned, highly available, and elastic distributed component. The pulling agents run inside the same silos that host application grains. There is no need to run a separate set of Azure worker roles just to pull from the queues. The existence of the pulling agents, their management, balancing the queues between them, handoff of queues from a failed agent to another agent, all those aspects are fully managed by the Orleans streaming runtime and are transparent to the application code that uses streams.
 
-
 ## Queue Adapters 
 
 Stream providers that deliver events over durable queues exhibit similar behavior and are subject to a similar implementation. Therefore, we provide a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentStreams/PersistentStreamProvider.cs) that allows developers to plug-in different queues without the need to write a completely new stream provider from scratch. `PersistentStreamProvider` is parameterized with an [`IQueueAdapter`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentAdapter/IQueueAdapter.cs) which abstracts the specific queue implementation details and provides the means to enqueue and dequeue events. All the rest is handled by the logic inside the `PersistentStreamProvider`. The Azure Queue Provider mentioned above is also implemented this way: it is an instance of `PersistentStreamProvider` with `AzureQueueAdapter`.
 
+## Stream Sequence Tokens and Rewindable Streams
+
+Some streams only allow to subscribe to them from the latest point in time, while other streams allow "going back in time". That capability is dependent on the underlying queuing technology. For example, Azure Queues only allow to consume the latest enqueued events, while EventHub allows to go back and replay the events, from an arbitrary point in time (up to some expiration time). Orleans streams provide this capability via a [`StreamSequenceToken `] ()
+
+
+## Code Samples
+
+An example of how to use streaming APIs within a grain can be found [here](https://github.com/dotnet/orleans/blob/master/src/TestGrains/SampleStreamingGrain.cs). We plan to create more samples in the future.
 
 ***
 
 ## API Completeness
 
 As opposite to the application layer streaming APIs themselves (`IAsyncStream<T>`, `IAsyncObservable<T>`, and `IAsyncObserver<T>`) that are pretty stable, the current Queue Adapters APIs are preliminary. We are currently in the process of revisiting and simplifying them. The end goal is to provide a simple way to implement simple persistent stream adapters while also allowing more complicated providers, that use sophisticated caching, back-pressure, and more.
-
-## Code Samples
-
-An example of how to use streaming APIs within a grain can be found [here](https://github.com/dotnet/orleans/blob/master/src/TestGrains/SampleStreamingGrain.cs). We plan to create more samples in the future.
-
