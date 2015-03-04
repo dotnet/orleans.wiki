@@ -48,3 +48,8 @@ Stream providers that deliver events over durable queues exhibit similar behavio
 ## API Completeness
 
 As opposite to the application layer streaming APIs themselves (`IAsyncStream<T>`, `IAsyncObservable<T>`, and `IAsyncObserver<T>`) that are pretty stable, the current Queue Adapters APIs are preliminary. We are currently in the process of revisiting and simplifying them. The end goal is to provide a simple way to implement simple persistent stream adapters while also allowing more complicated providers, that use sophisticated caching, back-pressure, and more.
+
+## Code Samples
+
+An example of how to use streaming APIs within a grain can be found [here](https://github.com/dotnet/orleans/blob/master/src/TestGrains/SampleStreamingGrain.cs). We plan to create more samples in the future.
+
