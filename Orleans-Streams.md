@@ -4,7 +4,7 @@ Following with the philosophy of [Orleans virtual actors] (https://github.com/do
 
 ## Programming APIs
 
-Applications interact with streams via familiar RX extensions, very similar in spirit to [.NET RX extensions](https://msdn.microsoft.com/en-us/data/gg577609.aspx). The main difference is that Orleans stream extensions are asynchronous. We had to make them asynchronous to allow **distributed streams** that span machine boundaries. 
+Applications interact with streams via familiar RX extensions, very similar in spirit to [.NET RX extensions](https://msdn.microsoft.com/en-us/data/gg577609.aspx). The main difference is that Orleans stream extensions are asynchronous to make processing more efficient in a distributed and scalable compute fabric of Orleans. 
 
 Application starts by using a stream provider to get a handle to a stream (I will explain what a stream provider is later, but for now you can think about it as a stream factory that allows implementers to customize streams' behaviors and semantics):
 
