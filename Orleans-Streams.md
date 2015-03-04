@@ -2,7 +2,7 @@ In Orleans v.1.0.0 support for streaming extensions was added to the programing 
 
 ## Programming Model
 
-Following with the philosophy of [Orleans virtual actors] (https://github.com/dotnet/orleans/wiki/Grains), Orleans streams are also virtual. That is, a stream always exists, it does not have to be explicitly created or destroyed, and it can never fail. Streams are identified by stream ids, which are just logical names for streams comprised from Guids and strings. Orleans Streaming Runtime transparently manages all the lifecycle of streams. An application code can subscribe once to the stream and from now on it will keep receiving the events, even in presence of failures.
+Following with the philosophy of [Orleans virtual actors] (https://github.com/dotnet/orleans/wiki/Grains), Orleans streams are also virtual. That is, a stream always exists, it does not have to be explicitly created or destroyed, and it can never fail. Streams are identified by stream ids, which are just logical names for streams comprised from Guids and strings. Orleans Streaming Runtime transparently manages all the lifecycle of streams. An application code can subscribe once to the stream and from now on it will keep receiving the events, even in presence of failures. Orleans Streams work uniformly across grains and Orleans clients.
 
 
 ## Programming APIs
@@ -14,7 +14,7 @@ Application starts by using a stream provider to get a handle to a stream. We wi
      IStreamProvider streamProvider = base.GetStreamProvider("SimpleStreamProvider"); 
      IAsyncStream<int> stream = streamProvider.GetStream<int>(Guid, "MyStreamNamespace"); 
 
-[`Orleans.Streams.IAsyncStream<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncStream.cs) is a logical strongly typed handle to the virtual stream. It is similar in spirit to Grain Reference. Both calls to `GetStreamProvider` and `GetStream` are purely local calls. The arguments to `GetStream` are Guid and an additional optional string, which can be null, that together comprise the stream identity (similar in sprit to the arguments to Factory.GetGrain call). 
+[`Orleans.Streams.IAsyncStream<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncStream.cs) is a logical, strongly typed handle to the virtual stream. It is similar in spirit to Grain Reference. Both calls to `GetStreamProvider` and `GetStream` are purely local calls. The arguments to `GetStream` are Guid and an additional optional string, which can be null, that together comprise the stream identity (similar in sprit to the arguments to Factory.GetGrain call). 
 
 `IAsyncStream<T>` implements both [`Orleans.Streams.IAsyncObservable<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObservable.cs) and [`Orleans.Streams.IAsyncObserver<T>`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/IAsyncObserver.cs)
 That way applications can now use the stream to either produce new events into the stream by using `Orleans.Streams.IAsyncObserver<T>` or subscribe to a stream by using `Orleans.Streams.IAsyncObservable<T>`in order to consume events.
@@ -40,7 +40,7 @@ Streams can come in different shapes and forms. Some streams may deliver events 
 
 ## Queue Adapters 
 
-Stream providers that deliver events over durable queues exhibit similar behavior and are subject to a similar implementation. Therefore, we provide a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/OrleansRuntime/Streams/PersistentStream/PersistentStreamProvider.cs) that allows developers to plug-in different queues without the need to write a completely new stream provider from scratch. `PersistentStreamProvider` is parameterized with an [`IQueueAdapter`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentAdapter/IQueueAdapter.cs) which abstracts the specific queue implementation details and provides the means to enqueue and dequeue events. All the rest is handled by the logic inside the `PersistentStreamProvider`. The Azure Queue Provider mentioned above is also implemented this way: it is an instance of `PersistentStreamProvider` with `AzureQueueAdapter`.
+Stream providers that deliver events over durable queues exhibit similar behavior and are subject to a similar implementation. Therefore, we provide a generic extensible [`PersistentStreamProvider`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentStreams/PersistentStreamProvider.cs) that allows developers to plug-in different queues without the need to write a completely new stream provider from scratch. `PersistentStreamProvider` is parameterized with an [`IQueueAdapter`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/PersistentAdapter/IQueueAdapter.cs) which abstracts the specific queue implementation details and provides the means to enqueue and dequeue events. All the rest is handled by the logic inside the `PersistentStreamProvider`. The Azure Queue Provider mentioned above is also implemented this way: it is an instance of `PersistentStreamProvider` with `AzureQueueAdapter`.
 
 
 ***
