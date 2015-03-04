@@ -43,7 +43,7 @@ Stream providers that deliver events over durable queues exhibit similar behavio
 
 ## Stream Sequence Tokens and Rewindable Streams
 
-Some streams only allow to subscribe to them from the latest point in time, while other streams allow "going back in time". That capability is dependent on the underlying queuing technology. For example, Azure Queues only allow to consume the latest enqueued events, while EventHub allows to go back and replay the events, from an arbitrary point in time (up to some expiration time). Orleans streams provide this capability via a [`StreamSequenceToken `] ()
+Some streams only allow to subscribe to them from the latest point in time, while other streams allow "going back in time". That capability is dependent on the underlying queuing technology. For example, Azure Queues only allow to consume the latest enqueued events, while EventHub allows to go back and replay the events, from an arbitrary point in time (up to some expiration time). Orleans streams expose this capability via a notion of[`StreamSequenceToken`](https://github.com/dotnet/orleans/blob/master/src/Orleans/Streams/Core/StreamSequenceToken.cs). `StreamSequenceToken` is an opaque `IComparable` object, that allows to order events. Streams that support going back in time are called "Rewindable Streams". A producer of a rewindable stream can pass an optional `StreamSequenceToken` to the OnNext call. The consumer may pass a `StreamSequenceToken` to the SubsribeAsync call (null token means the consumer is interested to start receiving events from latest). 
 
 
 ## Code Samples
