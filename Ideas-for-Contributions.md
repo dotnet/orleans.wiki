@@ -11,8 +11,7 @@ We roughly put them into 3 size categories based on our gut feel, which may be w
   * Configuration of diagnostics, ETW tracing, etc.
   * Try Azure SDK plug-in as suggested [here](http://richorama.github.io/2015/01/13/thoughts-on-deploying-orleans/) by @richorama.
 
-2. **Migrate system storage from Azure SDK 1.7 version to 2.5.** [Medium]
-  * We had a change for the APIs prepared but the bigger challenge was the change in errors being returned and their semantics. Need to make sure all errors are handled correctly, in all cases.
+2. **Migrate system storage from Azure SDK 1.7 version to 2.5.** - DONE
 
 3. **Add support for [Bond](https://github.com/Microsoft/bond)/[Avro](http://avro.apache.org/)/other serialization** [Medium/Large]
   * One way to support Bond is to allow to use it optionally in addition to the built-in Orleans-generated serializers, similar to custom serializers. That way code that already uses Bond could work with Orleans.
