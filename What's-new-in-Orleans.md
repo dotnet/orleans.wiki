@@ -22,6 +22,8 @@ LoadAwarePlacementAttribute | ActivationCountBasedPlacementAttribute
 * All grain placement attribute (including [StatelessWorker]) now need to be defined on grain implementation class, rather than on grain interface.
 * LocalPlacementAttribute was removed. There are now only StatelessWorker and PreferLocalPlacement.
 * Support for Reactive programming with Async RX. 
+* Orleans NuGet packages are now published on NuGet.org. 
+  See this wiki page for advice on how to [convert legacy Orleans grain interface / class projects over to using NuGet packages](https://github.com/dotnet/orleans/wiki/Convert-Orleans-v0.9-csproj-to-Use-v1.0-NuGet).
 
 ## September 2014 Preview Update
 
