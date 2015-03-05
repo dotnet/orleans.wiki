@@ -15,7 +15,7 @@ _You might want to preserve a copy of the old .csproj file before you start, if 
 Steps to to change Orleans Grain Interface project:
 
 1. Do Build->Clean on the project to remove any old binaries.
-2. Remove old v0.9 assembly references for any Orleans binaries:
+2. Remove old v0.9 assembly references for any Orleans binaries.
 ``` xml
 <ItemGroup>
   <Reference Include="Orleans">
@@ -31,7 +31,7 @@ Steps to to change Orleans Grain Interface project:
 </PropertyGroup>
 <Import Project="$(OrleansSDK)\Binaries\OrleansClient\Orleans.SDK.targets" />
 ```
-4. ** Make sure to re-save the .csproj to disk at this point, otherwise the next step will fail ! **
+4. **Make sure to re-save the .csproj to disk at this point, otherwise the next step will fail !**
 5. Use Visual Studio Package manager to add the `Microsoft.Orleans.Templates.Interfaces` package to the grain interfaces project.
   * Do this by right-click on project node in Solution Explorer, select "Manage NuGet Packages..." context menu item, then search for **Orleans** and select the `Microsoft.Orleans.Templates.Interfaces` package.
   * This will add a `packages.config` file to the project, and add the normal NuGet link code into the .csproj
@@ -49,7 +49,7 @@ Steps 1..4 and 6..8 are the same as for the grain interfaces .csproj above.
 1. Build->Clean
 2. Remove old v0.9 Orleans assembly references
 3. Remove old v0.9 Orleans code-gen metadata
-4. ** Save .csproj file to disk **
+4. **Save .csproj file to disk**
 5. Use Visual Studio Package manager to add the `Microsoft.Orleans.Templates.Grains` package to the  project.
 6. Follow Steps 6..8 from the grain interfaces .csproj above.
 
