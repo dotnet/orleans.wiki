@@ -5,7 +5,7 @@ Orleans is a framework that provides a straightforward approach to building dist
 
 ## Documentation
 
-[Full Documentation](Documentation)
+[Full Documentation](https://github.com/dotnet/orleans)
 
 [Latest Orleans technical report](http://research.microsoft.com/pubs/210931/Orleans-MSR-TR-2014-41.pdf)
 
@@ -19,7 +19,7 @@ Orleans is a framework that provides a straightforward approach to building dist
 
 [Repository of community add-ons to Orleans](https://github.com/OrleansContrib)
 
-[Ideas for Contributions](Ideas-for-Contributions)
+[Ideas for Contributions](http://dotnet.github.io/orleans/Ideas-for-Contributions)
 
-[Student Projects](Student-Projects)
+[Student Projects](http://dotnet.github.io/orleans/Student-Projects)
 
