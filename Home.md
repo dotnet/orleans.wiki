@@ -7,11 +7,5 @@ Orleans is a framework that provides a straightforward approach to building dist
 
 [Full Documentation](http://dotnet.github.io/orleans/)
 
-[Latest Orleans technical report](http://research.microsoft.com/pubs/210931/Orleans-MSR-TR-2014-41.pdf)
 
-[Original Orleans Codeplex site](https://orleans.codeplex.com) with documentation, samples and discussion forum (will be migrated here)
-
-[Microsoft Research project page](http://research.microsoft.com/en-us/projects/orleans/)
-
-[Links](Links)
 
