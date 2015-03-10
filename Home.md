@@ -15,11 +15,3 @@ Orleans is a framework that provides a straightforward approach to building dist
 
 [Links](Links)
 
-## Community and Contributions
-
-[Repository of community add-ons to Orleans](https://github.com/OrleansContrib)
-
-[Ideas for Contributions](http://dotnet.github.io/orleans/Ideas-for-Contributions)
-
-[Student Projects](http://dotnet.github.io/orleans/Student-Projects)
-
