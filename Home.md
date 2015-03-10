@@ -3,7 +3,7 @@
 
 ## Documentation
 
-[OLD Full Documentation - to be removed](http://dotnet.github.io/orleans/)
+[OLD Full Documentation - to be removed](Documentation)
 
 
 
